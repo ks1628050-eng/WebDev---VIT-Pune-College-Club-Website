@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<hr>
+
+<div class="container">
+
+    <h2>Student Feedback Form</h2>
+
+    <p>
+        We appreciate your feedback about Vishwa Conclave events and activities.
+        Your suggestions help us improve and organize better experiences for students.
+    </p>
+
+    <form id="feedbackForm">
+
+        <table cellpadding="10">
+
+            <tr>
+                <td><b>Full Name:</b></td>
+                <td><input type="text" id="name"></td>
+            </tr>
+
+            <tr>
+                <td><b>PRN Number:</b></td>
+                <td><input type="text" id="prn"></td>
+            </tr>
+
+            <tr>
+                <td><b>Roll Number:</b></td>
+                <td><input type="text" id="roll"></td>
+            </tr>
+
+            <tr>
+                <td><b>Class / Year:</b></td>
+                <td>
+                    <select id="year">
+                        <option value="">Select Year</option>
+                        <option>First Year</option>
+                        <option>Second Year</option>
+                        <option>Third Year</option>
+                        <option>Final Year</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Division:</b></td>
+                <td>
+                    <select id="division">
+                        <option value="">Select Division</option>
+                        <option>A</option>
+                        <option>B</option>
+                        <option>C</option>
+                        <option>D</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Department:</b></td>
+                <td>
+                    <select id="department">
+                        <option value="">Select Department</option>
+                        <option>Computer Engineering</option>
+                        <option>Information Technology</option>
+                        <option>Mechanical Engineering</option>
+                        <option>Electronics Engineering</option>
+                        <option>Civil Engineering</option>
+                        <option>Other</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Phone Number:</b></td>
+                <td><input type="tel" id="phone"></td>
+            </tr>
+
+            <tr>
+                <td><b>Email:</b></td>
+                <td><input type="email" id="email"></td>
+            </tr>
+
+            <tr>
+                <td><b>Gender:</b></td>
+                <td>
+                    <input type="radio" name="gender" value="Male"> Male
+                    <input type="radio" name="gender" value="Female"> Female
+                    <input type="radio" name="gender" value="Other"> Other
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Event Attended:</b></td>
+                <td>
+                    <select id="event">
+                        <option value="">Select Event</option>
+                        <option>VishwaConclave</option>
+                        <option>VishwaForum</option>
+                        <option>Cultural Fest</option>
+                        <option>Music Night</option>
+                        <option>Dance Competition</option>
+                        <option>Workshop</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Participation:</b></td>
+                <td>
+                    <input type="checkbox"> Performer
+                    <input type="checkbox"> Volunteer
+                    <input type="checkbox"> Audience
+                    <input type="checkbox"> Organizer
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Rate the Event:</b></td>
+                <td>
+                    <input type="radio" name="rating" value="Excellent"> Excellent
+                    <input type="radio" name="rating" value="Good"> Good
+                    <input type="radio" name="rating" value="Average"> Average
+                    <input type="radio" name="rating" value="Poor"> Poor
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>What did you like?</b></td>
+                <td><textarea id="like"></textarea></td>
+            </tr>
+
+            <tr>
+                <td><b>Suggestions:</b></td>
+                <td><textarea id="suggestion"></textarea></td>
+            </tr>
+
+            <tr>
+                <td></td>
+                <td>
+                    <button type="submit">Submit</button>
+                    <button type="reset">Reset</button>
+                </td>
+            </tr>
+
+        </table>
+
+    </form>
+
+</div>
+
+<hr>
+<script src="script.js"></script>
+
+</body>
+</html>

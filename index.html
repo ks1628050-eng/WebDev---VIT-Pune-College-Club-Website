@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="cyan">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VIT Nexus — Official Student Clubs & Communities Portal at Vishwakarma Institute of Technology, Pune. Explore 30+ technical, cultural, sports, and social clubs, apply for memberships, and register for campus events.">
+    <meta name="keywords" content="VIT Pune, Student Clubs, Vishwakarma Institute of Technology, GDSC, MLSC, Vishwa Conclave, RoboVITics, Veloce Racing, Rotaract, College Clubs, Campus Events, Pune">
+    <meta name="author" content="VIT Pune Student Council & Technical Board">
+    <title>VIT Nexus | Student Clubs & Communities Portal — VIT Pune</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Favicon SVG -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230891b2'/><text x='50%' y='68%' font-family='sans-serif' font-size='50' font-weight='800' fill='white' text-anchor='middle'>VIT</text></svg>">
+</head>
+<body>
+    <!-- Interactive Background Canvas -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
+
+    <!-- Announcement Ticker Bar -->
+    <div class="announcement-ticker" id="tickerBar">
+        <div class="ticker-content">
+            <span class="ticker-badge">🔥 LIVE UPDATES</span>
+            <div class="ticker-text-wrapper">
+                <span class="ticker-item">⚡ <strong>Vishwa Conclave 2026:</strong> Registrations for Cultural & Youth Summit are now open!</span>
+                <span class="ticker-sep">•</span>
+                <span class="ticker-item">🤖 <strong>RoboVITics / TRF:</strong> ABU Robocon 2026 new team member recruitment trials ongoing.</span>
+                <span class="ticker-sep">•</span>
+                <span class="ticker-item">🚀 <strong>GDSC & MLSC:</strong> Annual Campus AI Hackathon Announced (₹1,50,000 Prize Pool).</span>
+                <span class="ticker-sep">•</span>
+                <span class="ticker-item">🏎️ <strong>Team Veloce Racing:</strong> EV Powertrain & Telemetry Workshop this Saturday at Mechanical Audi.</span>
+            </div>
+            <button class="ticker-close" id="closeTicker" aria-label="Close announcement">✕</button>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="site-header" id="header">
+        <div class="nav-container">
+            <a href="#hero" class="brand-logo" aria-label="VIT Nexus Home">
+                <div class="logo-shield">
+                    <span>VIT</span>
+                </div>
+                <div class="logo-text-group">
+                    <span class="logo-title">NEXUS</span>
+                    <span class="logo-sub">VIT Pune Student Clubs</span>
+                </div>
+            </a>
+
+            <!-- Search in Nav Bar -->
+            <div class="nav-search-wrapper">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="navSearchInput" placeholder="Search 30+ clubs, domains, skills..." aria-label="Search clubs">
+            </div>
+
+            <!-- Desktop Nav Links -->
+            <nav class="desktop-nav" aria-label="Main Navigation">
+                <ul class="nav-links">
+                    <li><a href="#clubs" class="nav-link"><span class="nav-icon">🏛️</span> Clubs</a></li>
+                    <li><a href="#events" class="nav-link"><span class="nav-icon">📅</span> Events & Fests</a></li>
+                    <li><a href="#apply" class="nav-link"><span class="nav-icon">📝</span> Join a Club</a></li>
+                    <li><a href="#leaderboard" class="nav-link"><span class="nav-icon">🏆</span> Leaderboard</a></li>
+                    <li><a href="#feedback" class="nav-link"><span class="nav-icon">⭐</span> Feedback</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Theme Accent Picker Dropdown -->
+                <div class="accent-picker" id="accentPicker" title="Customize Accent Glow">
+                    <button class="accent-btn" id="accentToggle" aria-expanded="false" aria-label="Select Accent Color">
+                        <span class="current-accent-indicator"></span>
+                        <span class="accent-label">Theme</span>
+                        <svg class="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="accent-menu" id="accentMenu">
+                        <button class="accent-opt" data-accent-val="cyan"><span class="color-swatch swatch-cyan"></span> Cyan Electric</button>
+                        <button class="accent-opt" data-accent-val="emerald"><span class="color-swatch swatch-emerald"></span> Emerald Tech</button>
+                        <button class="accent-opt" data-accent-val="violet"><span class="color-swatch swatch-violet"></span> Cyber Violet</button>
+                        <button class="accent-opt" data-accent-val="amber"><span class="color-swatch swatch-amber"></span> Gold Campus</button>
+                        <button class="accent-opt" data-accent-val="rose"><span class="color-swatch swatch-rose"></span> Crimson Conclave</button>
+                    </div>
+                </div>
+
+                <!-- Dark/Light Theme Toggle -->
+                <button class="icon-btn theme-toggle-btn" id="themeToggle" aria-label="Toggle Theme Mode" title="Toggle Dark/Light Mode">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+
+                <!-- Admin Portal Button -->
+                <button class="btn btn-sm btn-outline admin-portal-btn" id="openAdminBtn" title="Club Admin Portal & Applications">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <span>Admin Hub</span>
+                    <span class="applicant-counter-badge" id="navApplicantBadge">0</span>
+                </button>
+
+                <!-- Mobile Hamburger Toggle -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle mobile navigation menu" aria-expanded="false">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer">
+            <div class="mobile-search-wrapper">
+                <input type="text" id="mobileSearchInput" placeholder="Search clubs, domains..." aria-label="Search clubs mobile">
+            </div>
+            <ul class="mobile-nav-links">
+                <li><a href="#clubs" class="mobile-nav-link">🏛️ Explore All Clubs</a></li>
+                <li><a href="#events" class="mobile-nav-link">📅 Upcoming Events & Fests</a></li>
+                <li><a href="#apply" class="mobile-nav-link">📝 Club Recruitment Application</a></li>
+                <li><a href="#leaderboard" class="mobile-nav-link">🏆 Annual Club Leaderboard</a></li>
+                <li><a href="#feedback" class="mobile-nav-link">⭐ Event Ratings & Feedback</a></li>
+            </ul>
+            <div class="mobile-drawer-footer">
+                <button class="btn btn-primary btn-block" id="mobileAdminBtn">
+                    <span>Open Admin Management Portal</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="section-container">
+                <div class="hero-grid">
+                    <div class="hero-text-content">
+                        <div class="campus-badge">
+                            <span class="badge-pulse"></span>
+                            <span>Vishwakarma Institute of Technology, Pune</span>
+                        </div>
+
+                        <h1 class="hero-headline">
+                            Explore, Join & Innovate with <span class="glow-text">VIT Student Clubs</span>
+                        </h1>
+
+                        <p class="hero-description">
+                            The central digital gateway to <strong>30+ active student clubs and societies</strong> at VIT Pune. From cutting-edge Robotics, AI, and Formula Student racing to premier Cultural fests, Drama, Sports, and Social outreach. Find your passion, connect with mentors, and shape campus life.
+                        </p>
+
+                        <div class="hero-action-buttons">
+                            <a href="#clubs" class="btn btn-primary btn-lg">
+                                <span>Browse All Clubs</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                            <a href="#apply" class="btn btn-secondary btn-lg">
+                                <span>Apply for Club Membership</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            </a>
+                            <a href="#events" class="btn btn-ghost btn-lg">
+                                <span>Event Calendar</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </a>
+                        </div>
+
+                        <!-- Quick Category Pills in Hero -->
+                        <div class="hero-quick-filters">
+                            <span class="quick-filter-label">Quick Jump:</span>
+                            <button class="hero-pill" data-hero-cat="technical">💻 Technical & AI</button>
+                            <button class="hero-pill" data-hero-cat="cultural">🎭 Cultural & Arts</button>
+                            <button class="hero-pill" data-hero-cat="sports">⚽ Sports & Fitness</button>
+                            <button class="hero-pill" data-hero-cat="social">🤝 Social Outreach</button>
+                        </div>
+                    </div>
+
+                    <!-- Hero Visual Card / Interactive Campus Showcase -->
+                    <div class="hero-showcase-wrapper">
+                        <div class="hero-feature-card glassmorphism-card">
+                            <div class="card-glow-bg"></div>
+                            
+                            <div class="feature-card-header">
+                                <div class="live-indicator">
+                                    <span class="live-dot"></span> LIVE RECRUITMENTS
+                                </div>
+                                <span class="session-year">Academic Year 2026-27</span>
+                            </div>
+
+                            <div class="showcase-carousel" id="heroCarousel">
+                                <div class="carousel-slide active">
+                                    <div class="slide-icon">🤖</div>
+                                    <h3 class="slide-title">RoboVITics / TRF</h3>
+                                    <p class="slide-sub">ABU Robocon, Autonomous Systems & Drones</p>
+                                    <div class="slide-tags">
+                                        <span class="badge-tag">Robotics</span>
+                                        <span class="badge-tag">IoT</span>
+                                        <span class="badge-tag">Sensors</span>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide">
+                                    <div class="slide-icon">🎭</div>
+                                    <h3 class="slide-title">Vishwa Conclave</h3>
+                                    <p class="slide-sub">Cultural Excellence, Theatre, Arts & Annual Fest</p>
+                                    <div class="slide-tags">
+                                        <span class="badge-tag">Dance</span>
+                                        <span class="badge-tag">Music</span>
+                                        <span class="badge-tag">Drama</span>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide">
+                                    <div class="slide-icon">🏎️</div>
+                                    <h3 class="slide-title">Team Veloce Racing</h3>
+                                    <p class="slide-sub">Formula Student Electric Vehicle Design</p>
+                                    <div class="slide-tags">
+                                        <span class="badge-tag">EV Tech</span>
+                                        <span class="badge-tag">CAD</span>
+                                        <span class="badge-tag">Battery</span>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide">
+                                    <div class="slide-icon">🌐</div>
+                                    <h3 class="slide-title">GDSC & MLSC VIT</h3>
+                                    <p class="slide-sub">Google & Microsoft Student Developer Communities</p>
+                                    <div class="slide-tags">
+                                        <span class="badge-tag">AI/ML</span>
+                                        <span class="badge-tag">Cloud</span>
+                                        <span class="badge-tag">Web Dev</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="carousel-dots" id="carouselDots">
+                                <button class="dot active" data-slide="0" aria-label="Slide 1"></button>
+                                <button class="dot" data-slide="1" aria-label="Slide 2"></button>
+                                <button class="dot" data-slide="2" aria-label="Slide 3"></button>
+                                <button class="dot" data-slide="3" aria-label="Slide 4"></button>
+                            </div>
+
+                            <div class="feature-card-cta">
+                                <button class="btn btn-primary btn-block btn-sm" id="heroFeaturedJoinBtn">
+                                    <span>Apply for Featured Club</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campus Metrics Ribbon -->
+            <div class="metrics-ribbon">
+                <div class="section-container metrics-grid">
+                    <div class="metric-box">
+                        <div class="metric-number" data-target="30" data-suffix="+">30+</div>
+                        <div class="metric-caption">Active Student Clubs</div>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric-box">
+                        <div class="metric-number" data-target="5200" data-suffix="+">5,200+</div>
+                        <div class="metric-caption">Active Student Members</div>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric-box">
+                        <div class="metric-number" data-target="120" data-suffix="+">120+</div>
+                        <div class="metric-caption">Annual Events & Fests</div>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric-box">
+                        <div class="metric-number" data-target="15" data-suffix="L+">₹15L+</div>
+                        <div class="metric-caption">Annual Prize Pools</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Clubs Directory Section -->
+        <section class="section clubs-section" id="clubs">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-sub">01. Explore Campus Communities</span>
+                    <h2 class="section-title">Student Clubs Directory</h2>
+                    <p class="section-desc">Discover clubs across Engineering, Artificial Intelligence, Performing Arts, Competitive Sports, and Social Impact.</p>
+                    <div class="section-line"></div>
+                </div>
+
+                <!-- Club Category Filters & Search Controls -->
+                <div class="directory-controls">
+                    <div class="filter-tab-bar" role="tablist">
+                        <button class="filter-tab active" data-category="all" role="tab" aria-selected="true">
+                            <span>All Clubs</span> <span class="tab-count" id="countAll">(30)</span>
+                        </button>
+                        <button class="filter-tab" data-category="technical" role="tab" aria-selected="false">
+                            <span>💻 Technical & AI</span> <span class="tab-count" id="countTech">(8)</span>
+                        </button>
+                        <button class="filter-tab" data-category="cultural" role="tab" aria-selected="false">
+                            <span>🎭 Cultural & Arts</span> <span class="tab-count" id="countCult">(7)</span>
+                        </button>
+                        <button class="filter-tab" data-category="sports" role="tab" aria-selected="false">
+                            <span>⚽ Sports & Fitness</span> <span class="tab-count" id="countSports">(5)</span>
+                        </button>
+                        <button class="filter-tab" data-category="social" role="tab" aria-selected="false">
+                            <span>🤝 Social & EDC</span> <span class="tab-count" id="countSocial">(6)</span>
+                        </button>
+                    </div>
+
+                    <div class="status-filter-group">
+                        <label for="statusFilter" class="status-label">Recruitment Status:</label>
+                        <select id="statusFilter" class="status-select">
+                            <option value="all">All Statuses</option>
+                            <option value="recruiting">🟢 Recruiting Now</option>
+                            <option value="events">🟡 Events Active</option>
+                            <option value="closed">🔒 Membership Closed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Club Cards Grid -->
+                <div class="clubs-grid" id="clubsGrid">
+                    <!-- Populated dynamically by JavaScript -->
+                </div>
+
+                <!-- Empty State if search finds no clubs -->
+                <div class="empty-search-state" id="emptySearchState" style="display: none;">
+                    <div class="empty-icon">🔍</div>
+                    <h3>No matching clubs found</h3>
+                    <p>Try searching for a different keyword or reset category filters.</p>
+                    <button class="btn btn-secondary btn-sm" id="resetSearchBtn">Reset Search & Filters</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Events, Fests & Hackathons Section -->
+        <section class="section events-section" id="events">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-sub">02. Campus Calendar</span>
+                    <h2 class="section-title">Upcoming Events & Hackathons</h2>
+                    <p class="section-desc">Register for inter-college hackathons, cultural concerts, robotics leagues, and masterclass workshops.</p>
+                    <div class="section-line"></div>
+                </div>
+
+                <!-- Events Filter Tabs -->
+                <div class="filter-tab-bar" role="tablist">
+                    <button class="event-filter-tab active" data-efilter="all">All Events</button>
+                    <button class="event-filter-tab" data-efilter="hackathons">⚡ Hackathons & Tech</button>
+                    <button class="event-filter-tab" data-efilter="cultural">🎭 Cultural Fests</button>
+                    <button class="event-filter-tab" data-efilter="workshops">🛠️ Workshops</button>
+                    <button class="event-filter-tab" data-efilter="sports">🏆 Sports Leagues</button>
+                </div>
+
+                <div class="events-grid" id="eventsGrid">
+                    <!-- Populated dynamically by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Universal Club Membership & Recruitment Application Engine -->
+        <section class="section apply-section" id="apply">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-sub">03. Join the Community</span>
+                    <h2 class="section-title">Universal Club Recruitment Portal</h2>
+                    <p class="section-desc">Submit your official membership application to any VIT student club. Verified with PRN and institutional email.</p>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="apply-container glassmorphism-card">
+                    <!-- Multi-Step Wizard Progress -->
+                    <div class="wizard-stepper" id="wizardStepper">
+                        <div class="step-item active" data-step="1">
+                            <div class="step-circle">1</div>
+                            <span class="step-title">Student Profile</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step-item" data-step="2">
+                            <div class="step-circle">2</div>
+                            <span class="step-title">Club & Role</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step-item" data-step="3">
+                            <div class="step-circle">3</div>
+                            <span class="step-title">Skills & Motivation</span>
+                        </div>
+                    </div>
+
+                    <!-- Application Form -->
+                    <form id="clubApplicationForm" class="multi-step-form" novalidate>
+                        <!-- STEP 1: Student Verification -->
+                        <div class="form-step-panel active" id="stepPanel1">
+                            <h3 class="step-heading">Step 1: Student Academic Verification</h3>
+                            <p class="step-subheading">Enter your official VIT student credentials for authentication.</p>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="appFullName" class="form-label">Full Name <span class="required-star">*</span></label>
+                                    <div class="input-wrapper">
+                                        <input type="text" id="appFullName" name="fullName" class="form-input" placeholder="e.g. Kedar Swami" required>
+                                        <span class="input-icon">👤</span>
+                                    </div>
+                                    <span class="error-msg" id="nameError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="appPRN" class="form-label">PRN / Roll Number <span class="required-star">*</span></label>
+                                    <div class="input-wrapper">
+                                        <input type="text" id="appPRN" name="prn" class="form-input" placeholder="e.g. 1251090306 or 27" required>
+                                        <span class="input-icon">🪪</span>
+                                    </div>
+                                    <span class="error-msg" id="prnError"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="appEmail" class="form-label">VIT Student Email Address <span class="required-star">*</span></label>
+                                    <div class="input-wrapper">
+                                        <input type="email" id="appEmail" name="email" class="form-input" placeholder="name.prn@vit.edu" required>
+                                        <span class="input-icon">✉️</span>
+                                    </div>
+                                    <span class="error-msg" id="emailError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="appPhone" class="form-label">Mobile Number (10 Digits) <span class="required-star">*</span></label>
+                                    <div class="input-wrapper">
+                                        <input type="tel" id="appPhone" name="phone" class="form-input" placeholder="9876543210" maxlength="10" required>
+                                        <span class="input-icon">📱</span>
+                                    </div>
+                                    <span class="error-msg" id="phoneError"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="appYear" class="form-label">Current Academic Year <span class="required-star">*</span></label>
+                                    <div class="input-wrapper">
+                                        <select id="appYear" name="year" class="form-input form-select" required>
+                                            <option value="" disabled selected>Select Year...</option>
+                                            <option value="FE">First Year (FE)</option>
+                                            <option value="SE">Second Year (SE)</option>
+                                            <option value="TE">Third Year (TE)</option>
+                                            <option value="BE">Final Year (BE)</option>
+                                        </select>
+                                    </div>
+                                    <span class="error-msg" id="yearError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="appBranch" class="form-label">Department / Branch <span class="required-star">*</span></label>
+                                    <div class="input-wrapper">
+                                        <select id="appBranch" name="branch" class="form-input form-select" required>
+                                            <option value="" disabled selected>Select Department...</option>
+                                            <option value="CSAI">Computer Science & Artificial Intelligence (CSAI)</option>
+                                            <option value="CSE">Computer Engineering (CSE)</option>
+                                            <option value="IT">Information Technology (IT)</option>
+                                            <option value="AIDS">Artificial Intelligence & Data Science (AIDS)</option>
+                                            <option value="ENTC">Electronics & Telecommunication (E&TC)</option>
+                                            <option value="MECH">Mechanical Engineering</option>
+                                            <option value="CHEM">Chemical Engineering</option>
+                                            <option value="INST">Instrumentation Engineering</option>
+                                        </select>
+                                    </div>
+                                    <span class="error-msg" id="branchError"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-actions-row flex-end">
+                                <button type="button" class="btn btn-primary next-step-btn" data-next="2">
+                                    <span>Next: Select Club & Role</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- STEP 2: Club & Domain Selection -->
+                        <div class="form-step-panel" id="stepPanel2">
+                            <h3 class="step-heading">Step 2: Club & Domain Preferences</h3>
+                            <p class="step-subheading">Choose the club you want to join and your preferred working domain.</p>
+
+                            <div class="form-group">
+                                <label for="appClub" class="form-label">Target Student Club <span class="required-star">*</span></label>
+                                <div class="input-wrapper">
+                                    <select id="appClub" name="club" class="form-input form-select" required>
+                                        <option value="" disabled selected>Select Club to Join...</option>
+                                        <optgroup label="💻 Technical Clubs">
+                                            <option value="GDSC VIT Pune">Google Developer Student Club (GDSC)</option>
+                                            <option value="MLSC VIT Pune">Microsoft Learn Student Club (MLSC)</option>
+                                            <option value="RoboVITics / TRF">RoboVITics / The Robotics Forum (TRF)</option>
+                                            <option value="Team Veloce Racing">Team Veloce Racing (Formula Student EV)</option>
+                                            <option value="CodeChef / GedIT">CodeChef / GedIT Coding Society</option>
+                                            <option value="ACM Chapter">ACM Student Chapter</option>
+                                            <option value="CyberSec Club">CyberSec & Infosec Club</option>
+                                        </optgroup>
+                                        <optgroup label="🎭 Cultural & Arts Clubs">
+                                            <option value="Vishwa Conclave">Vishwa Conclave (Premier Cultural Fest)</option>
+                                            <option value="VIT Dance Club">VIT Dance Society (Nirmiti)</option>
+                                            <option value="VIT Music Club">VIT Music Society (Raag)</option>
+                                            <option value="Theatre & Drama Club">Natya / Theatre & Drama Club</option>
+                                            <option value="Photography Club">Drishti Photography & Film Club</option>
+                                            <option value="Debate Society">VIT Debate & Literary Society</option>
+                                        </optgroup>
+                                        <optgroup label="⚽ Sports & Adventure Clubs">
+                                            <option value="VIT Spartans Sports">VIT Spartans Sports & Athletics</option>
+                                            <option value="Trekking Club">Sahyadri Explorers Trekking Club</option>
+                                            <option value="Speed Cubing Club">Speed Cubing & Mind Sports Club</option>
+                                            <option value="E-Sports Guild">VIT E-Sports & Gaming Guild</option>
+                                        </optgroup>
+                                        <optgroup label="🤝 Social Outreach & Leadership">
+                                            <option value="Rotaract Club">Rotaract Club of VIT Pune</option>
+                                            <option value="Youth Red Cross">Youth Red Cross (YRC)</option>
+                                            <option value="Leo Club">Leo Club VIT</option>
+                                            <option value="EDC / E-Cell">Entrepreneurship Development Cell (EDC)</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+                                <span class="error-msg" id="clubError"></span>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="appDomain" class="form-label">Preferred Working Domain / Role <span class="required-star">*</span></label>
+                                    <div class="input-wrapper">
+                                        <select id="appDomain" name="domain" class="form-input form-select" required>
+                                            <option value="" disabled selected>Select Domain...</option>
+                                            <option value="Technical Team">Technical Team (Coding, Hardware, Systems)</option>
+                                            <option value="UI/UX & Graphic Design">UI/UX, Graphic Design & Creative Media</option>
+                                            <option value="Event Management & Logistics">Event Management, Stage & Logistics</option>
+                                            <option value="Public Relations & Sponsorship">Public Relations, Sponsorship & Outreach</option>
+                                            <option value="Content Writing & Editorial">Content Writing, Script & Editorial</option>
+                                            <option value="Performance Team">Performance Team (Dance, Music, Acting)</option>
+                                        </select>
+                                    </div>
+                                    <span class="error-msg" id="domainError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="appExperience" class="form-label">Prior Experience Level</label>
+                                    <div class="input-wrapper">
+                                        <select id="appExperience" name="experience" class="form-input form-select">
+                                            <option value="Beginner / Highly Enthusiastic">Beginner / Eager to Learn</option>
+                                            <option value="Intermediate / Done Projects">Intermediate / Built Projects</option>
+                                            <option value="Advanced / Competed in Contests">Advanced / Won Contests</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions-row space-between">
+                                <button type="button" class="btn btn-secondary prev-step-btn" data-prev="1">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                                    <span>Back</span>
+                                </button>
+                                <button type="button" class="btn btn-primary next-step-btn" data-next="3">
+                                    <span>Next: Statement & Submit</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- STEP 3: Skills & Motivation -->
+                        <div class="form-step-panel" id="stepPanel3">
+                            <h3 class="step-heading">Step 3: Statement of Purpose & Skills</h3>
+                            <p class="step-subheading">Tell the club panel why you are passionate about joining and your relevant skills.</p>
+
+                            <div class="form-group">
+                                <label for="appSkills" class="form-label">Your Top Skills / Technologies / Talents <span class="required-star">*</span></label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="appSkills" name="skills" class="form-input" placeholder="e.g. Python, Web Dev, Arduino, Singing, Video Editing, Anchoring" required>
+                                </div>
+                                <span class="error-msg" id="skillsError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="appLinks" class="form-label">GitHub / Portfolio / LinkedIn / Drive Link (Optional)</label>
+                                <div class="input-wrapper">
+                                    <input type="url" id="appLinks" name="links" class="form-input" placeholder="https://github.com/yourhandle or portfolio URL">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="label-row">
+                                    <label for="appMotivation" class="form-label">Why do you want to join this club? <span class="required-star">*</span></label>
+                                    <span class="char-counter" id="appCharCounter">0 / 400</span>
+                                </div>
+                                <div class="input-wrapper">
+                                    <textarea id="appMotivation" name="motivation" class="form-input form-textarea" rows="4" maxlength="400" placeholder="Describe your passion, what you aim to contribute, and what you hope to learn from the club..." required></textarea>
+                                </div>
+                                <span class="error-msg" id="motivationError"></span>
+                            </div>
+
+                            <div class="form-actions-row space-between">
+                                <button type="button" class="btn btn-secondary prev-step-btn" data-prev="2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                                    <span>Back</span>
+                                </button>
+                                <button type="submit" class="btn btn-primary submit-btn" id="appSubmitBtn">
+                                    <span class="btn-text">Submit Membership Application</span>
+                                    <span class="btn-spinner"></span>
+                                    <svg class="send-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Annual Club Leaderboard & Hall of Fame -->
+        <section class="section leaderboard-section" id="leaderboard">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-sub">04. Campus Standings</span>
+                    <h2 class="section-title">Annual Club Leaderboard & Accolades</h2>
+                    <p class="section-desc">Based on annual event participation, national hackathon podiums, social contributions, and student engagement ratings.</p>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="leaderboard-grid">
+                    <!-- Top 3 Podium Cards -->
+                    <div class="podium-container">
+                        <!-- Rank 2 -->
+                        <div class="podium-card rank-2 glassmorphism-card">
+                            <div class="podium-rank-badge">🥈 Rank #2</div>
+                            <div class="podium-club-icon">🎭</div>
+                            <h3 class="podium-club-name">Vishwa Conclave</h3>
+                            <div class="podium-domain">Cultural & Arts</div>
+                            <div class="podium-points">4,850 pts</div>
+                            <div class="podium-award">⭐ Best Campus Impact Award</div>
+                        </div>
+
+                        <!-- Rank 1 (Center) -->
+                        <div class="podium-card rank-1 glassmorphism-card">
+                            <div class="crown-icon">👑</div>
+                            <div class="podium-rank-badge gold">🥇 Rank #1 (Champion)</div>
+                            <div class="podium-club-icon">🤖</div>
+                            <h3 class="podium-club-name">RoboVITics / TRF</h3>
+                            <div class="podium-domain">Robotics & Hardware</div>
+                            <div class="podium-points">5,320 pts</div>
+                            <div class="podium-award">🏆 Club of the Year 2026</div>
+                        </div>
+
+                        <!-- Rank 3 -->
+                        <div class="podium-card rank-3 glassmorphism-card">
+                            <div class="podium-rank-badge bronze">🥉 Rank #3</div>
+                            <div class="podium-club-icon">🏎️</div>
+                            <h3 class="podium-club-name">Team Veloce Racing</h3>
+                            <div class="podium-domain">Formula Student EV</div>
+                            <div class="podium-points">4,620 pts</div>
+                            <div class="podium-award">⚡ Engineering Excellence</div>
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard Table -->
+                    <div class="leaderboard-table-card glassmorphism-card">
+                        <table class="nexus-table" id="leaderboardTable">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Club Name</th>
+                                    <th>Category</th>
+                                    <th>Major Accolades</th>
+                                    <th>Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="rank-chip rank-top">1</span></td>
+                                    <td><strong>RoboVITics / The Robotics Forum (TRF)</strong></td>
+                                    <td><span class="tag">Technical</span></td>
+                                    <td>ABU Robocon National Finalist & Best Design</td>
+                                    <td><strong class="score-text">5,320</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rank-chip rank-top">2</span></td>
+                                    <td><strong>Vishwa Conclave</strong></td>
+                                    <td><span class="tag">Cultural</span></td>
+                                    <td>Largest Youth Cultural Conclave in Maharashtra</td>
+                                    <td><strong class="score-text">4,850</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rank-chip rank-top">3</span></td>
+                                    <td><strong>Team Veloce Racing</strong></td>
+                                    <td><span class="tag">Technical</span></td>
+                                    <td>Formula Student Electric Overall Top 5</td>
+                                    <td><strong class="score-text">4,620</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rank-chip">4</span></td>
+                                    <td><strong>Google Developer Student Club (GDSC)</strong></td>
+                                    <td><span class="tag">Technical</span></td>
+                                    <td>Top 100 Global Google Solution Challenge</td>
+                                    <td><strong class="score-text">4,400</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rank-chip">5</span></td>
+                                    <td><strong>Microsoft Learn Student Club (MLSC)</strong></td>
+                                    <td><span class="tag">Technical</span></td>
+                                    <td>Imagine Cup Regional Finalists & Cloud Summit</td>
+                                    <td><strong class="score-text">4,150</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rank-chip">6</span></td>
+                                    <td><strong>Rotaract Club of VIT Pune</strong></td>
+                                    <td><span class="tag">Social</span></td>
+                                    <td>1,200+ Units Mega Blood Donation Drive</td>
+                                    <td><strong class="score-text">3,980</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rank-chip">7</span></td>
+                                    <td><strong>VIT Spartans Sports Club</strong></td>
+                                    <td><span class="tag">Sports</span></td>
+                                    <td>Inter-Collegiate Cricket & Basketball Champions</td>
+                                    <td><strong class="score-text">3,850</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Feedback & Star Rating System -->
+        <section class="section feedback-section" id="feedback">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-sub">05. Student Voice</span>
+                    <h2 class="section-title">Event Feedback & Rating Hub</h2>
+                    <p class="section-desc">Attended a club workshop, hackathon, or cultural fest? Share your genuine feedback to help clubs improve.</p>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="feedback-grid">
+                    <!-- Left: Feedback Form -->
+                    <div class="feedback-form-column">
+                        <div class="feedback-card glassmorphism-card">
+                            <form id="eventFeedbackForm" class="interactive-form" novalidate>
+                                <h3 class="form-title">Submit Event Feedback</h3>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="fbName" class="form-label">Full Name <span class="required-star">*</span></label>
+                                        <div class="input-wrapper">
+                                            <input type="text" id="fbName" name="name" class="form-input" placeholder="Your Name" required>
+                                        </div>
+                                        <span class="error-msg" id="fbNameError"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="fbPRN" class="form-label">PRN Number <span class="required-star">*</span></label>
+                                        <div class="input-wrapper">
+                                            <input type="text" id="fbPRN" name="prn" class="form-input" placeholder="Student PRN" required>
+                                        </div>
+                                        <span class="error-msg" id="fbPRNError"></span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="fbEvent" class="form-label">Event Attended <span class="required-star">*</span></label>
+                                    <div class="input-wrapper">
+                                        <select id="fbEvent" name="event" class="form-input form-select" required>
+                                            <option value="" disabled selected>Select Event...</option>
+                                            <option value="Vishwa Conclave 2026 Opening">Vishwa Conclave 2026 Opening & Cultural Night</option>
+                                            <option value="RoboVITics Robocon Workshop">RoboVITics Autonomous Robotics Bootcamp</option>
+                                            <option value="GDSC AI Solution Challenge">GDSC Generative AI Hackathon</option>
+                                            <option value="MLSC Azure Cloud Masterclass">MLSC Azure Cloud & AI Workshop</option>
+                                            <option value="Veloce EV Powertrain Seminar">Team Veloce Formula EV Workshop</option>
+                                            <option value="VIT Spartans Football League">VIT Spartans Inter-Branch Football</option>
+                                        </select>
+                                    </div>
+                                    <span class="error-msg" id="fbEventError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Rate the Event Experience <span class="required-star">*</span></label>
+                                    <div class="star-rating-bar" id="starRatingBar">
+                                        <button type="button" class="star-btn" data-star="1" aria-label="1 star">★</button>
+                                        <button type="button" class="star-btn" data-star="2" aria-label="2 stars">★</button>
+                                        <button type="button" class="star-btn" data-star="3" aria-label="3 stars">★</button>
+                                        <button type="button" class="star-btn" data-star="4" aria-label="4 stars">★</button>
+                                        <button type="button" class="star-btn active" data-star="5" aria-label="5 stars">★</button>
+                                        <input type="hidden" id="fbRatingVal" name="rating" value="5">
+                                        <span class="rating-label-text" id="ratingLabel">5.0 / 5.0 (Excellent)</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="fbComments" class="form-label">Comments & Suggestions <span class="required-star">*</span></label>
+                                    <div class="input-wrapper">
+                                        <textarea id="fbComments" name="comments" class="form-input form-textarea" rows="3" placeholder="What did you enjoy? What could be improved for future events?" required></textarea>
+                                    </div>
+                                    <span class="error-msg" id="fbCommentsError"></span>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    <span>Submit Feedback</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Right: Live Community Reviews Feed -->
+                    <div class="feedback-feed-column">
+                        <div class="feed-header">
+                            <h3 class="feed-title">Recent Student Reviews</h3>
+                            <span class="feed-badge">⭐ 4.9 Average Rating</span>
+                        </div>
+
+                        <div class="reviews-list" id="reviewsList">
+                            <!-- Sample Verified Student Reviews -->
+                            <div class="review-card glassmorphism-card">
+                                <div class="review-top">
+                                    <div class="reviewer-meta">
+                                        <strong>Siddharth Rao</strong>
+                                        <span class="reviewer-sub">TE Computer Engineering</span>
+                                    </div>
+                                    <span class="review-stars">★★★★★</span>
+                                </div>
+                                <div class="review-event-tag">Event: RoboVITics Autonomous Robotics Bootcamp</div>
+                                <p class="review-text">"Incredible hands-on sessions! We interfaced LiDAR sensors and ROS2 nodes on actual rover prototypes. The mentors explained everything patiently."</p>
+                            </div>
+
+                            <div class="review-card glassmorphism-card">
+                                <div class="review-top">
+                                    <div class="reviewer-meta">
+                                        <strong>Ananya Joshi</strong>
+                                        <span class="reviewer-sub">SE CSAI</span>
+                                    </div>
+                                    <span class="review-stars">★★★★★</span>
+                                </div>
+                                <div class="review-event-tag">Event: Vishwa Conclave 2026 Opening Night</div>
+                                <p class="review-text">"The stage production and dance drama were breathtaking! Best cultural fest experience in Pune. Extremely well-managed crowd and sound!"</p>
+                            </div>
+
+                            <div class="review-card glassmorphism-card">
+                                <div class="review-top">
+                                    <div class="reviewer-meta">
+                                        <strong>Tanmay Patil</strong>
+                                        <span class="reviewer-sub">TE IT</span>
+                                    </div>
+                                    <span class="review-stars">★★★★★</span>
+                                </div>
+                                <div class="review-event-tag">Event: GDSC AI Solution Challenge Hackathon</div>
+                                <p class="review-text">"Top-tier problem statements and great industry judges from Google. The mentorship round at 2 AM was super helpful."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+        <div class="section-container footer-content">
+            <div class="footer-grid">
+                <div class="footer-brand-col">
+                    <div class="brand-logo">
+                        <div class="logo-shield"><span>VIT</span></div>
+                        <div class="logo-text-group">
+                            <span class="logo-title">NEXUS</span>
+                            <span class="logo-sub">Student Clubs Portal</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        Official Student Clubs & Extracurricular Activities Hub of <strong>Vishwakarma Institute of Technology (VIT Pune)</strong>. Nurturing technical prowess, cultural heritage, and leadership.
+                    </p>
+                    <div class="footer-contact-details">
+                        <span>📍 666, Upper Indiranagar, Bibwewadi, Pune, Maharashtra 411037</span>
+                        <span>✉️ <a href="mailto:studentclubs@vit.edu">studentclubs@vit.edu</a> | 📞 020-24202180</span>
+                    </div>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4 class="footer-col-title">Club Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="#clubs" data-fcat="technical">Technical & Innovation (8)</a></li>
+                        <li><a href="#clubs" data-fcat="cultural">Cultural, Arts & Theatre (7)</a></li>
+                        <li><a href="#clubs" data-fcat="sports">Sports & Outdoor Adventure (5)</a></li>
+                        <li><a href="#clubs" data-fcat="social">Social Service & E-Cell (6)</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4 class="footer-col-title">Portal Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero">Portal Home</a></li>
+                        <li><a href="#events">Upcoming Events & Tickets</a></li>
+                        <li><a href="#apply">Apply for Club Membership</a></li>
+                        <li><a href="#leaderboard">Club Standings & Awards</a></li>
+                        <li><a href="#feedback">Event Feedback Hub</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <p>&copy; 2026 <strong>Vishwakarma Institute of Technology (VIT Pune)</strong>. All Rights Reserved. Built with 100% pure HTML5, CSS3 & JavaScript.</p>
+                <button class="back-to-top-btn" id="backToTop" aria-label="Scroll to top" title="Back to top">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Club Deep-Dive Detailed Modal -->
+    <dialog class="modal-dialog" id="clubDetailModal">
+        <div class="modal-card glassmorphism-card" id="clubModalCard">
+            <div class="modal-header">
+                <div class="modal-badge-group">
+                    <span class="modal-badge" id="mClubCategory">Technical</span>
+                    <span class="status-pill" id="mClubStatus">🟢 Recruiting</span>
+                </div>
+                <button class="modal-close-btn" id="clubModalCloseBtn" aria-label="Close modal">✕</button>
+            </div>
+            <div class="modal-body" id="clubModalBody">
+                <!-- Dynamically injected by JS -->
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Event Registration Modal & Pass Generator -->
+    <dialog class="modal-dialog" id="eventRegModal">
+        <div class="modal-card glassmorphism-card" id="eventModalCard">
+            <div class="modal-header">
+                <span class="modal-badge" id="mEventCategory">Hackathon</span>
+                <button class="modal-close-btn" id="eventModalCloseBtn" aria-label="Close modal">✕</button>
+            </div>
+            <div class="modal-body" id="eventModalBody">
+                <!-- Dynamically injected by JS -->
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Application Confirmation Slip Modal -->
+    <dialog class="modal-dialog" id="appPassModal">
+        <div class="modal-card glassmorphism-card app-pass-card" id="appPassModalCard">
+            <div class="modal-header">
+                <span class="modal-badge success">✅ Official Application Slip</span>
+                <button class="modal-close-btn" id="appPassCloseBtn" aria-label="Close modal">✕</button>
+            </div>
+            <div class="modal-body" id="appPassBody">
+                <!-- Dynamically injected by JS -->
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Admin / Club Lead Management Drawer -->
+    <div class="admin-drawer" id="adminDrawer">
+        <div class="admin-drawer-header">
+            <div class="admin-title-group">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <h3>Club Lead & Admin Hub</h3>
+            </div>
+            <button class="drawer-close-btn" id="closeAdminBtn" aria-label="Close admin drawer">✕</button>
+        </div>
+
+        <div class="admin-drawer-body">
+            <div class="admin-stats-bar">
+                <div class="admin-stat-item">
+                    <span class="admin-stat-val" id="adminTotalApps">0</span>
+                    <span class="admin-stat-lbl">Total Applicants</span>
+                </div>
+                <div class="admin-stat-item">
+                    <span class="admin-stat-val" id="adminApprovedApps">0</span>
+                    <span class="admin-stat-lbl">Shortlisted</span>
+                </div>
+                <div class="admin-stat-item">
+                    <span class="admin-stat-val" id="adminPendingApps">0</span>
+                    <span class="admin-stat-lbl">Pending Review</span>
+                </div>
+            </div>
+
+            <div class="admin-controls-row">
+                <input type="text" id="adminFilterInput" class="form-input form-input-sm" placeholder="Filter applicants by name/PRN...">
+                <select id="adminClubFilter" class="form-input form-select form-input-sm">
+                    <option value="all">All Clubs</option>
+                    <option value="RoboVITics / TRF">RoboVITics</option>
+                    <option value="Vishwa Conclave">Vishwa Conclave</option>
+                    <option value="GDSC VIT Pune">GDSC</option>
+                    <option value="MLSC VIT Pune">MLSC</option>
+                    <option value="Team Veloce Racing">Team Veloce Racing</option>
+                </select>
+                <button class="btn btn-secondary btn-sm" id="exportApplicantsBtn" title="Export applications to CSV">
+                    <span>Export CSV</span>
+                </button>
+            </div>
+
+            <div class="admin-applicants-list" id="adminApplicantsList">
+                <!-- Dynamically populated from localStorage -->
+            </div>
+        </div>
+    </div>
+    <div class="admin-drawer-overlay" id="adminOverlay"></div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+</html>

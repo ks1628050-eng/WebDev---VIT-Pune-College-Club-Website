@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>OPPS in javascript</h2>
+    <button onclick="showmembers()">Show Members Details</button>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Management</title>
+</head>
+<body>
+
+<h2>Student Management System</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+<input type="number" id="age" placeholder="Enter Age">
+<button onclick="addStudent()">Add Student</button>
+
+<ul id="studentList"></ul>
+
+<script>
+// 🔹 Class for Student
+class Student {
+    constructor(name, age) {
+        this.name = name;
+        this.age = age;
+    }
+}
+
+// 🔹 Manager Class
+class StudentManager {
+    constructor() {
+        this.students = JSON.parse(localStorage.getItem("students")) || [];
+    }
+
+    add(student) {
+        this.students.push(student);
+        this.save();
+    }
+
+    delete(index) {
+        this.students.splice(index, 1);
+        this.save();
+    }
+
+    save() {
+        localStorage.setItem("students", JSON.stringify(this.students));
+    }
+
+    getAll() {
+        return this.students;
+    }
+}
+
+let manager = new StudentManager();
+
+// 🔹 Add Student
+function addStudent() {
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+
+    if (name === "" || age === "") {
+        alert("Fill all fields!");
+        return;
+    }
+
+    let student = new Student(name, age);
+    manager.add(student);
+
+    displayStudents();
+}
+
+// 🔹 Display Students
+function displayStudents() {
+    let list = document.getElementById("studentList");
+    list.innerHTML = "";
+
+    manager.getAll().forEach((s, index) => {
+        let li = document.createElement("li");
+        li.innerHTML = `${s.name} (${s.age}) 
+            <button onclick="deleteStudent(${index})">Delete</button>`;
+        list.appendChild(li);
+    });
+}
+
+// 🔹 Delete Student
+function deleteStudent(index) {
+    manager.delete(index);
+    displayStudents();
+}
+
+// Load data on page refresh
+displayStudents();
+
+</script>
+
+</body>
+</html>

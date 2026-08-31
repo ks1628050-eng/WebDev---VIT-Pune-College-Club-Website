@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Registration</title>
+
+    <link rel="stylesheet" href="regi_form.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>College Club Registration</h1>
+
+    <form id="regForm">
+
+        <h2>Personal Details</h2>
+
+        <label>Full Name:</label>
+        <input type="text" id="name">
+
+        <label>Email:</label>
+        <input type="email" id="email">
+
+        <label>Phone Number:</label>
+        <input type="tel" id="phone">
+
+        <label>Gender:</label>
+        <input type="radio" name="gender"> Male
+        <input type="radio" name="gender"> Female
+        <input type="radio" name="gender"> Other
+
+        <h2>Academic Details</h2>
+
+        <label>PRN:</label>
+        <input type="text" id="prn">
+
+        <label>Department:</label>
+        <select id="dept">
+            <option value="">Select</option>
+            <option>Computer</option>
+            <option>IT</option>
+            <option>Mechanical</option>
+        </select>
+
+        <label>Year:</label>
+        <select id="year">
+            <option value="">Select</option>
+            <option>First</option>
+            <option>Second</option>
+            <option>Third</option>
+        </select>
+
+        <h2>Interest</h2>
+
+        <input type="checkbox" name="interest"> Dance
+        <input type="checkbox" name="interest"> Music
+        <input type="checkbox" name="interest"> Coding
+
+        <br><br>
+
+        <label>Why join?</label>
+        <textarea id="reason"></textarea>
+
+        <br><br>
+
+        <button type="submit">Register</button>
+        <button type="reset">Reset</button>
+
+    </form>
+
+</div>
+
+<script src="regi_form.js"></script>
+
+</body>
+</html>

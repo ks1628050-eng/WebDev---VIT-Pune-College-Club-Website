@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Form</title>
+
+    <link rel="stylesheet" href="member.css">
+</head>
+
+<body>
+
+    <hr>
+
+    <div class="container">
+
+        <header>
+            <h1>Become a Member</h1>
+            <p>
+                Join Vishwa Conclave and become part of a vibrant community that
+                celebrates creativity, leadership, and cultural expression at VIT Pune.
+                Fill out the form below to apply for membership.
+            </p>
+        </header>
+
+        <form id="membershipForm">
+
+            <table cellpadding="12">
+
+                <tr>
+                    <th colspan="2">Personal Information</th>
+                </tr>
+
+                <tr>
+                    <td>Full Name:</td>
+                    <td><input type="text" id="name" placeholder="Enter your full name"></td>
+                </tr>
+
+                <tr>
+                    <td>Email:</td>
+                    <td><input type="email" id="email" placeholder="Enter your email"></td>
+                </tr>
+
+                <tr>
+                    <td>Phone Number:</td>
+                    <td><input type="tel" id="phone" placeholder="Enter phone number"></td>
+                </tr>
+
+                <tr>
+                    <td>Gender:</td>
+                    <td>
+                        <label><input type="radio" name="gender" value="Male"> Male</label>
+                        <label><input type="radio" name="gender" value="Female"> Female</label>
+                        <label><input type="radio" name="gender" value="Other"> Other</label>
+                    </td>
+                </tr>
+
+                <!-- Academic Details -->
+                <tr>
+                    <th colspan="2">Academic Details</th>
+                </tr>
+
+                <tr>
+                    <td>PRN Number:</td>
+                    <td><input type="text" id="prn" placeholder="Enter PRN"></td>
+                </tr>
+
+                <tr>
+                    <td>Roll Number:</td>
+                    <td><input type="text" id="roll" placeholder="Enter Roll No"></td>
+                </tr>
+
+                <tr>
+                    <td>Department:</td>
+                    <td>
+                        <select id="department">
+                            <option value="">Select Department</option>
+                            <option>Computer Engineering</option>
+                            <option>Information Technology</option>
+                            <option>Mechanical Engineering</option>
+                            <option>Electronics Engineering</option>
+                            <option>Civil Engineering</option>
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Year:</td>
+                    <td>
+                        <select id="year">
+                            <option value="">Select Year</option>
+                            <option>First Year</option>
+                            <option>Second Year</option>
+                            <option>Third Year</option>
+                            <option>Final Year</option>
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Division:</td>
+                    <td>
+                        <select id="division">
+                            <option value="">Select Division</option>
+                            <option>A</option>
+                            <option>B</option>
+                            <option>C</option>
+                            <option>D</option>
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th colspan="2">Areas of Interest</th>
+                </tr>
+
+                <tr>
+                    <td>Interested Activities:</td>
+                    <td>
+                        <label><input type="checkbox" name="interest"> Dance</label><br>
+                        <label><input type="checkbox" name="interest"> Music</label><br>
+                        <label><input type="checkbox" name="interest"> Theatre</label><br>
+                        <label><input type="checkbox" name="interest"> Art & Design</label><br>
+                        <label><input type="checkbox" name="interest"> Event Management</label><br>
+                        <label><input type="checkbox" name="interest"> Media & Promotions</label>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Why do you want to join?</td>
+                    <td>
+                        <textarea id="reason" rows="4" placeholder="Write your motivation"></textarea>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td></td>
+                    <td>
+                        <button type="submit">Apply for Membership</button>
+                        <button type="reset">Clear Form</button>
+                    </td>
+                </tr>
+
+            </table>
+
+        </form>
+
+        <footer>
+            <h3 class="quote">
+                "Be part of a community where ideas, creativity, and leadership come together."
+            </h3>
+        </footer>
+
+    </div>
+
+    <hr>
+
+    <script src="member.js"></script>
+
+</body>
+</html>

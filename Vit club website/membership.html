@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    color:white;
+    overflow-x:hidden;
+}
+
+#bgvideo{
+    position:fixed;
+    right:0;
+    bottom:0;
+    min-width:100%;
+    min-height:100%;
+    z-index:-1;
+}
+
+.container{
+    background:rgba(0,0,0,0.7);
+    width:85%;
+    margin:auto;
+    padding:20px;
+    border-radius:10px;
+}
+
+h1,h2,h3{
+    color:#ffd700;
+}
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:5px;
+    background:#ffd700;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:orange;
+    transform:scale(1.05);
+    transition:0.5s;
+}
+
+.card{
+    border:1px solid white;
+    border-radius:10px;
+    padding:15px;
+    margin:15px;
+    background:rgba(255,255,255,0.1);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    transition:0.5s;
+}
+
+input,textarea,select{
+    width:90%;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    margin-top:10px;
+}
+
+ul li:hover{
+    color:#ffd700;
+    cursor:pointer;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #e3f2fd, #ffffff);
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    color: #0d47a1;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #1565c0;
+    text-decoration: underline;
+}
+
+h1, h2, h3 {
+    margin: 10px;
+}
+
+table {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+}
+
+input, select, textarea {
+    width: 90%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 6px #007bff;
+}
+
+input[type="submit"], input[type="reset"] {
+    width: auto;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+input[type="submit"] {
+    background: #28a745;
+    color: white;
+}
+
+input[type="reset"] {
+    background: #dc3545;
+    color: white;
+}
+
+input[type="submit"]:hover {
+    background: #218838;
+}
+
+input[type="reset"]:hover {
+    background: #c82333;
+}
+
+footer {
+    font-size: 14px;
+}
+
+img {
+    transition: transform 0.3s;
+}
+
+img:hover {
+    transform: scale(1.2);
+}
+
+</style>
+</head>
+<body>
+
+<center>
+
+<h1 style="color:blue;">VIT Pune Clubs</h1>
+<h2>Vishwa Conclave</h2>
+
+<p>
+<a href="index.html">Home</a> |
+<a href="about.html">About Us</a> |
+<a href="mission_vision.html">Vision & Mission</a> |
+<a href="members.html">Members & Core Team</a> |
+<a href="events.html">Events</a> |
+<a href="activities.html">Activities</a> |
+<a href="gallery.html">Gallery</a> |
+<a href="achievements.html">Achievements</a> |
+<a href="membership_information.html">Membership Information</a> |
+<a href="contact_us.html">Contact Us</a> |
+<a href="apply.html">Apply</a> |
+</p>
+
+</center>
+
+<hr>
+<hr>
+
+<center>
+
+<h1 style="color:brown; text-decoration:underline;">Become a Member</h1>
+
+<p style="width:60%;">
+Join Vishwa Conclave and become part of a vibrant community that
+celebrates creativity, leadership, and cultural expression at VIT Pune.
+Fill out the form below to apply for membership.
+</p>
+
+</center>
+
+<hr>
+
+<center>
+
+<form>
+
+<table cellpadding="12">
+
+<tr>
+<th colspan="2"><h2>Personal Information</h2></th>
+</tr>
+
+<tr>
+<td>Full Name:</td>
+<td><input type="text" placeholder="Enter your full name"></td>
+</tr>
+
+<tr>
+<td>Email:</td>
+<td><input type="email" placeholder="Enter your email"></td>
+</tr>
+
+<tr>
+<td>Phone Number:</td>
+<td><input type="tel" placeholder="Enter phone number"></td>
+</tr>
+
+<tr>
+<td>Gender:</td>
+<td>
+<input type="radio" name="gender"> Male
+<input type="radio" name="gender"> Female
+<input type="radio" name="gender"> Other
+</td>
+</tr>
+
+<tr>
+<th colspan="2"><h2>Academic Details</h2></th>
+</tr>
+
+<tr>
+<td>PRN Number:</td>
+<td><input type="text" placeholder="Enter PRN"></td>
+</tr>
+
+<tr>
+<td>Roll Number:</td>
+<td><input type="text" placeholder="Enter Roll No"></td>
+</tr>
+
+<tr>
+<td>Department:</td>
+<td>
+<select>
+<option>Select Department</option>
+<option>Computer Engineering</option>
+<option>Information Technology</option>
+<option>Mechanical Engineering</option>
+<option>Electronics Engineering</option>
+<option>Civil Engineering</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Year:</td>
+<td>
+<select>
+<option>Select Year</option>
+<option>First Year</option>
+<option>Second Year</option>
+<option>Third Year</option>
+<option>Final Year</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Division:</td>
+<td>
+<select>
+<option>Select Division</option>
+<option>A</option>
+<option>B</option>
+<option>C</option>
+<option>D</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<th colspan="2"><h2>Areas of Interest</h2></th>
+</tr>
+
+<tr>
+<td>Interested Activities:</td>
+<td>
+<input type="checkbox"> Dance<br>
+<input type="checkbox"> Music<br>
+<input type="checkbox"> Theatre<br>
+<input type="checkbox"> Art & Design<br>
+<input type="checkbox"> Event Management<br>
+<input type="checkbox"> Media & Promotions
+</td>
+</tr>
+
+<tr>
+<td>Why do you want to join?</td>
+<td>
+<textarea rows="4" cols="30" placeholder="Write your motivation"></textarea>
+</td>
+</tr>
+
+<tr>
+<td></td>
+<td>
+<input type="submit" value="Apply for Membership">
+<input type="reset" value="Clear Form">
+</td>
+</tr>
+
+</table>
+
+</form>
+
+</center>
+
+<hr>
+
+<center>
+
+<h3 style="color:blue;">
+"Be part of a community where ideas, creativity, and leadership come together."
+</h3>
+
+</center>
+
+     <footer style="background-color: #e6f2ff;">
+
+        <center>
+
+            <h2 style="padding-top: 20px;">Connect With Vishwa Conclave</h2>
+            <p>Celebrating Culture • Innovation • Creativity at VIT Pune</p>
+
+        </center>
+
+        <br>
+
+        <table width="100%" cellpadding="20">
+
+            <tr>
+
+                <td width="33%" valign="top">             
+
+                    <h3>About the Club</h3>
+
+                    <p>
+                        Vishwa Conclave is one of the most vibrant student communities at VIT Pune.
+                        The club promotes creativity, cultural expression, leadership and innovation.
+                        Students participate in events, workshops, competitions and national festivals
+                        to showcase their talents and represent the institute.
+                    </p>
+
+                </td>
+
+                <td width="33%" valign="top">             
+
+                    <h3>Quick Links</h3>
+
+                    <p>
+                        <a href="index.html">Home</a><br><br>
+                        <a href="about.html">About</a><br><br>
+                        <a href="events.html">Events</a><br><br>
+                        <a href="gallery.html">Gallery</a><br><br>
+                        <a href="membership.html">Membership</a><br><br>
+                        <a href="contact.html">Contact</a>
+                    </p>
+
+                </td>
+
+                <td width="33%" valign="top">
+
+                    <h3>Contact Us</h3>
+
+                    <p>
+                    📍 Vishwakarma Institute of Technology<br>
+                    Upper Indira Nagar, Bibwewadi,<br>
+                    Pune, Maharashtra 411037
+                    </p>
+
+                    <p>
+                    📧 Email: vishwaconclave@vit.edu
+                    </p>
+
+                    <p>
+                    📞 Phone: +91 9876543210
+                    </p>
+
+                    <p>
+                    👩‍🏫 Faculty Coordinator: Dr. A. Kulkarni
+                    </p>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+        <hr>
+
+        <center>
+
+            <h3>Follow Us</h3>
+
+            <table cellpadding="15">
+
+                <tr>
+
+                    <td align="center">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="30">
+                        <br>Instagram
+                    </td>
+
+                    <td align="center">
+                        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" width="30">
+                        <br>LinkedIn
+                    </td>
+    
+                    <td align="center">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="30">
+                        <br>Facebook
+                    </td>
+
+                    <td align="center">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" width="30">
+                        <br>YouTube
+                    </td>
+
+                </tr>
+
+                </table>
+
+                <p>
+    Instagram: @vishwaconclave | LinkedIn: Vishwa Conclave VIT Pune
+    </p>
+
+        </center>
+
+        <hr>
+
+        <center>
+
+<p>
+© 2026 Vishwa Conclave | Vishwakarma Institute of Technology, Pune
+</p>
+
+
+        </center>
+
+    </footer>
+
+    <script>
+
+document.querySelector("form").addEventListener("submit", function(e){
+
+    let name = document.querySelector("input[placeholder='Enter your full name']").value.trim();
+    let email = document.querySelector("input[type='email']").value.trim();
+    let phone = document.querySelector("input[type='tel']").value.trim();
+    let prn = document.querySelector("input[placeholder='Enter PRN']").value.trim();
+    let reason = document.querySelector("textarea").value.trim();
+
+    let dept = document.querySelectorAll("select")[0].value;
+    let year = document.querySelectorAll("select")[1].value;
+    let division = document.querySelectorAll("select")[2].value;
+
+    let gender = document.getElementsByName("gender");
+    let interests = document.querySelectorAll("input[type='checkbox']");
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    let phonePattern = /^[0-9]{10}$/;
+
+    let error = "";
+
+    if(name === "") error += "Enter name\n";
+    if(!emailPattern.test(email)) error += "Invalid email\n";
+    if(!phonePattern.test(phone)) error += "Invalid phone\n";
+    if(prn === "") error += "Enter PRN\n";
+    if(dept === "Select Department") error += "Select department\n";
+    if(year === "Select Year") error += "Select year\n";
+    if(division === "Select Division") error += "Select division\n";
+    if(reason.length < 5) error += "Enter valid reason\n";
+
+    let g=false;
+    for(let i of gender) if(i.checked) g=true;
+    if(!g) error += "Select gender\n";
+
+    let i=false;
+    for(let x of interests) if(x.checked) i=true;
+    if(!i) error += "Select at least one interest\n";
+
+    if(error !== ""){
+        alert(error);
+        e.preventDefault();
+        return;
+    }
+
+    if(!confirm("Submit form?")){
+        e.preventDefault();
+        return;
+    }
+
+    let data = {name,email,phone,prn,dept,year,division,reason};
+    localStorage.setItem("membershipData", JSON.stringify(data));
+
+    alert("Application Submitted Successfully");
+
+});
+
+</script>
+
+<script>
+function validateMembership(){
+
+    let name = document.getElementById("name").value;
+
+    if(name == ""){
+        alert("Enter your name");
+        return false;
+    }
+
+    alert("Membership Form Submitted");
+}
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

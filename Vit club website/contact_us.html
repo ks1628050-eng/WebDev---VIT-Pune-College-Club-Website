@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    color:white;
+    overflow-x:hidden;
+}
+
+#bgvideo{
+    position:fixed;
+    right:0;
+    bottom:0;
+    min-width:100%;
+    min-height:100%;
+    z-index:-1;
+}
+
+.container{
+    background:rgba(0,0,0,0.7);
+    width:85%;
+    margin:auto;
+    padding:20px;
+    border-radius:10px;
+}
+
+h1,h2,h3{
+    color:#ffd700;
+}
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:5px;
+    background:#ffd700;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:orange;
+    transform:scale(1.05);
+    transition:0.5s;
+}
+
+.card{
+    border:1px solid white;
+    border-radius:10px;
+    padding:15px;
+    margin:15px;
+    background:rgba(255,255,255,0.1);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    transition:0.5s;
+}
+
+input,textarea,select{
+    width:90%;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    margin-top:10px;
+}
+
+ul li:hover{
+    color:#ffd700;
+    cursor:pointer;
+}
+
+
+        hr {
+            border: none;
+            height: 3px;
+            width: 80%;
+            margin: 40px auto;
+                background: linear-gradient(to right, transparent, blue, transparent);
+        }
+
+        .navbar {
+            background-color: aliceblue;
+            padding: 15px;
+        }
+
+        .navbar {
+            background-color: white;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #333;
+            margin: 0 8px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: blue;
+            text-decoration: underline;
+        }
+
+        center {
+            display: block;
+            background: white;
+            margin: 20px auto;
+            padding: 30px;
+            width: 85%;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        img {
+            width: 100px;
+            transition: 0.3s;
+        }
+
+        img:hover {
+            transform: scale(1.2);
+        }
+
+        img[width="120"] {
+            width: 140px;
+            border-radius: 50%;
+        }
+
+        table {
+            margin: auto;
+        }
+
+        td {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 20px;
+            transition: 0.3s;
+        }
+
+        td:hover {
+            transform: translateY(-8px);
+            background: #eef6ff;
+        }
+        
+        iframe {
+            border-radius: 12px;
+            width: 80%;
+            max-width: 700px;
+            height: 500px;
+        }
+
+        input, textarea {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            width: 100%;
+        }
+
+        input:focus, textarea:focus {
+            border-color: blue;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0,0,255,0.3);
+        }
+    </style>
+</head>
+<body>
+
+<center>
+
+
+<h1 style="color:blue;">VIT Pune Clubs</h1>
+<h2>Vishwa Conclave</h2>
+
+<p class="navbar">
+<a href="index.html">Home</a> |
+<a href="about.html">About Us</a> |
+<a href="mission_vision.html">Vision & Mission</a> |
+<a href="members.html">Members & Core Team</a> |
+<a href="events.html">Events</a> |
+<a href="activities.html">Activities</a> |
+<a href="gallery.html">Gallery</a> |
+<a href="achievements.html">Achievements</a> |
+<a href="membership_information.html">Membership Information</a> |
+<a href="contact_us.html">Contact Us</a> |
+<a href="apply.html">Apply</a> |
+</p>
+
+</center>
+
+<hr>
+<hr>
+
+<center>
+
+<h1 style="color:brown; text-decoration:underline;">Contact Us</h1>
+
+<p width="60%">
+Have questions about Vishwa Conclave, events, or membership?
+Feel free to reach out to us. We are always happy to connect
+with students, participants, and collaborators.
+</p>
+
+</center>
+
+<hr>
+
+<center>
+
+<h2>Get in Touch</h2>
+
+<table cellpadding="30">
+
+<tr>
+
+<td align="center">
+
+<img src="https://cdn-icons-png.flaticon.com/512/561/561127.png" width="80">
+<h3>Email</h3>
+<p>vishwaconclave@vit.edu</p>
+
+</td>
+
+<td align="center">
+
+<img src="https://cdn-icons-png.flaticon.com/512/597/597177.png" width="80">
+<h3>Phone</h3>
+<p>+91 98765 43210</p>
+
+</td>
+
+<td align="center">
+
+<img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" width="80">
+<h3>Location</h3>
+<p>Vishwakarma Institute of Technology<br>Pune, Maharashtra</p>
+
+</td>
+
+</tr>
+
+</table>
+
+</center>
+
+<hr>
+
+<center>
+
+<h2>Faculty Coordinator</h2>
+
+<table cellpadding="20">
+
+<tr>
+
+<td align="center">
+
+<img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" width="120">
+
+<h3>Dr. A. Kulkarni</h3>
+
+<p>
+Faculty Mentor<br>
+Cultural Department<br>
+VIT Pune
+</p>
+
+<p>Email: kulkarni@vit.edu</p>
+
+</td>
+
+</tr>
+
+</table>
+
+</center>
+
+<hr>
+
+<center>
+
+<h2>College Address</h2>
+
+<p>
+Vishwakarma Institute of Technology<br>
+666, Upper Indiranagar, Bibwewadi<br>
+Pune, Maharashtra 411037<br>
+India
+</p>
+
+</center>
+
+<hr>
+
+<center>
+
+<h2>Find Us on Map</h2>
+
+<iframe 
+src="https://maps.google.com/maps?q=Vishwakarma%20Institute%20of%20Technology%20Pune&t=&z=13&ie=UTF8&iwloc=&output=embed"
+width="600" height="300">
+</iframe>
+
+</center>
+
+<hr>
+
+<center>
+
+<h2>Quick Message</h2>
+
+<form>
+
+<table cellpadding="10">
+
+<tr>
+<td>Name:</td>
+<td><input type="text" placeholder="Enter your name"></td>
+</tr>
+
+<tr>
+<td>Email:</td>
+<td><input type="email" placeholder="Enter your email"></td>
+</tr>
+
+<tr>
+<td>Message:</td>
+<td>
+<textarea rows="4" cols="30" placeholder="Write your message"></textarea>
+</td>
+</tr>
+
+<tr>
+<td></td>
+<td>
+<input type="submit" value="Send Message">
+</td>
+</tr>
+
+</table>
+
+</form>
+
+</center>
+
+<hr>
+
+<center>
+
+<h3 style="color:blue;">
+We look forward to connecting with you at Vishwa Conclave!
+</h3>
+
+</center>
+
+<footer style="background-color: #e6f2ff;">
+
+        <center style="background-color: #e6f2ff;">
+
+            <h2 style="padding-top: 20px;">Connect With Vishwa Conclave</h2>
+            <p>Celebrating Culture • Innovation • Creativity at VIT Pune</p>
+
+        </center>
+
+        <br>
+
+        <table width="100%" cellpadding="20">
+
+<tr>
+
+<td width="33%" valign="top" style="background-color: #e6f2ff;">
+
+<h3>About the Club</h3>
+
+<p>
+Vishwa Conclave is one of the most vibrant student communities at VIT Pune.
+The club promotes creativity, cultural expression, leadership and innovation.
+Students participate in events, workshops, competitions and national festivals
+to showcase their talents and represent the institute.
+</p>
+
+</td>
+
+<td width="33%" valign="top" style="background-color: #e6f2ff;">
+
+<h3>Quick Links</h3>
+
+<p>
+<a href="index.html">Home</a><br><br>
+<a href="about.html">About</a><br><br>
+<a href="events.html">Events</a><br><br>
+<a href="gallery.html">Gallery</a><br><br>
+<a href="membership.html">Membership</a><br><br>
+<a href="contact.html">Contact</a>
+</p>
+
+</td>
+
+<td width="33%" valign="top" style="background-color: #e6f2ff;">
+
+<h3>Contact Us</h3>
+
+<p>
+📍 Vishwakarma Institute of Technology<br>
+Upper Indira Nagar, Bibwewadi,<br>
+Pune, Maharashtra 411037
+</p>
+
+<p>
+📧 Email: vishwaconclave@vit.edu
+</p>
+
+<p>
+📞 Phone: +91 9876543210
+</p>
+
+<p>
+👩‍🏫 Faculty Coordinator: Dr. A. Kulkarni
+</p>
+
+</td>
+
+</tr>
+
+        </table>
+
+        <hr>
+
+        <center style="background-color: #e6f2ff;">
+
+<h3>Follow Us</h3>
+
+<table cellpadding="15">
+
+<tr>
+
+<td align="center">
+<img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="30">
+<br>Instagram
+</td>
+
+<td align="center">
+<img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" width="30">
+<br>LinkedIn
+</td>
+
+<td align="center">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="30">
+<br>Facebook
+</td>
+
+<td align="center">
+<img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" width="30">
+<br>YouTube
+</td>
+
+</tr>
+
+</table>
+
+<p>
+Instagram: @vishwaconclave | LinkedIn: Vishwa Conclave VIT Pune
+</p>
+
+        </center>
+
+        <hr>
+
+        <center style="background-color: #e6f2ff;">
+
+<p>
+© 2026 Vishwa Conclave | Vishwakarma Institute of Technology, Pune
+</p>
+
+
+        </center>
+
+    </footer>
+
+<script src="script.js"></script>
+</body>
+</html>

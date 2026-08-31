@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Events | Vishwa Conclave</title>
+<style>
+    body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    color:white;
+    overflow-x:hidden;
+}
+
+#bgvideo{
+    position:fixed;
+    right:0;
+    bottom:0;
+    min-width:100%;
+    min-height:100%;
+    z-index:-1;
+}
+
+.container{
+    background:rgba(0,0,0,0.7);
+    width:85%;
+    margin:auto;
+    padding:20px;
+    border-radius:10px;
+}
+
+h1,h2,h3{
+    color:#ffd700;
+}
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:5px;
+    background:#ffd700;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:orange;
+    transform:scale(1.05);
+    transition:0.5s;
+}
+
+.card{
+    border:1px solid white;
+    border-radius:10px;
+    padding:15px;
+    margin:15px;
+    background:rgba(255,255,255,0.1);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    transition:0.5s;
+}
+
+input,textarea,select{
+    width:90%;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    margin-top:10px;
+}
+
+ul li:hover{
+    color:#ffd700;
+    cursor:pointer;
+}
+
+
+
+
+
+
+
+    
+    hr {
+        border: none;
+        height: 3px;
+        width: 80%;
+        margin: 40px auto;
+        background: linear-gradient(to right, transparent, blue, transparent);
+    }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+
+body {
+    background: #f4f7fb;
+    color: #333;
+    text-align: center;
+    align-items: center;
+}
+
+
+.header {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #0077cc, #00c6ff);
+    color: white;
+}
+
+.navbar {
+    background: #222;
+    text-align: center;
+    padding: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 5px;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+.navbar a:hover {
+    background: #00c6ff;
+    color: black;
+    transform: scale(1.1);
+}
+
+.section {
+    width: 85%;
+    margin: 40px auto;
+    text-align: center;
+}
+
+
+table {
+    border-collapse: collapse;
+    margin: 30px auto;
+    width: 90%;
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+th {
+    background: #0077cc;
+    color: white;
+}
+
+td, th {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background: #f1f1f1;
+}
+
+
+.event-card {
+    background: white;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.event-card:hover {
+    transform: translateY(-10px);
+}
+
+img {
+    border-radius: 10px;
+}
+
+img:hover {
+    transform: scale(1.05);
+}
+
+.gallery img {
+    margin: 10px;
+}
+
+.btn {
+    display: inline-block;
+    background: #0077cc;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #005fa3;
+}
+
+hr {
+    border: none;
+    height: 2px;
+    width: 80%;
+    margin: 40px auto;
+    background: linear-gradient(to right, transparent, #0077cc, transparent);
+}
+
+footer {
+    background: #1a1a1a;
+    color: white;
+    padding: 30px;
+}
+
+footer a {
+    color: #00c6ff;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+</style>
+</head>
+
+<body>
+
+<center>
+<div class="header">
+
+    <h1 style="color:blue;">VIT Pune Clubs</h1>
+    <h2>Vishwa Conclave</h2>
+</div>
+<div class="navbar">
+<p>
+<a href="index.html">Home</a> |
+<a href="about.html">About Us</a> |
+<a href="mission_vision.html">Vision & Mission</a> |
+<a href="members.html">Members & Core Team</a> |
+<a href="events.html">Events</a> |
+<a href="activities.html">Activities</a> |
+<a href="gallery.html">Gallery</a> |
+<a href="achievements.html">Achievements</a> |
+<a href="membership_information.html">Membership Information</a> |
+<a href="contact_us.html">Contact Us</a> |
+<a href="apply.html">Apply</a> |
+</p>
+</div>
+
+</center>
+
+<hr>
+<h1 style="color:blue;">Vishwa Conclave</h1>
+<h2>Events</h2>
+
+<p width="60%">
+Vishwa Conclave organizes a wide range of cultural, creative,
+and intellectual events throughout the year. These events provide
+students with opportunities to showcase their talents, learn new
+skills, and interact with experts from different domains.
+</p>
+
+</center>
+
+<hr>
+
+<center>
+<h2 style="color:brown;">Upcoming Events</h2>
+</center>
+
+<table border="1" width="100%" cellpadding="12">
+
+<tr bgcolor="lightblue">
+<th>Event</th>
+<th>Date</th>
+<th>Venue</th>
+<th>Description</th>
+</tr>
+
+<tr>
+<td>Cultural Fest 2026</td>
+<td>15 March 2026</td>
+<td>VIT Pune Auditorium</td>
+<td>A grand cultural festival featuring dance performances, music concerts, drama shows, and art exhibitions.</td>
+</tr>
+
+<tr>
+<td>Music Night</td>
+<td>10 April 2026</td>
+<td>Open Air Theatre</td>
+<td>Live musical performances by talented student bands and solo artists.</td>
+</tr>
+
+<tr>
+<td>Dance Competition</td>
+<td>5 May 2026</td>
+<td>Cultural Hall</td>
+<td>Inter-department dance competition featuring classical, hip-hop, and contemporary styles.</td>
+</tr>
+
+<tr>
+<td>Art & Creativity Workshop</td>
+<td>20 June 2026</td>
+<td>Seminar Hall</td>
+<td>A hands-on workshop where students learn painting and creative design techniques.</td>
+</tr>
+
+</table>
+
+<hr>
+
+<center>
+<h2 style="color:brown;">Past Events</h2>
+</center>
+
+<ul>
+
+<li>Annual Dance Show 2025</li>
+<li>Inter-College Music Competition</li>
+<li>Theatre Performance Festival</li>
+<li>Cultural Heritage Week</li>
+<li>Art and Painting Exhibition</li>
+
+</ul>
+
+<hr>
+
+<center>
+<h1 style="color:blue;">Major Events</h1>
+</center>
+<div class="event-card">
+    <h2>Annual Cultural Festival</h2>
+
+    <p>
+    The Annual Cultural Festival is the biggest event organized by
+    Vishwa Conclave where students showcase their artistic talents
+    through music, dance, drama, and art exhibitions. Students from
+    various departments participate enthusiastically and celebrate
+    the cultural diversity of the campus.
+    </p>
+</div>
+<hr>
+
+<h2>Music Night</h2>
+
+<p>
+Music Night is a grand musical evening featuring talented singers,
+bands, and instrumental performers from VIT Pune. The event creates
+a vibrant atmosphere where students come together to celebrate music
+and creativity.
+</p>
+
+<hr>
+
+<h2>Dance Showcase</h2>
+
+<p>
+The Dance Showcase is a spectacular event where students perform
+classical, hip-hop, contemporary, and fusion dance styles. It is one
+of the most energetic and entertaining events organized by the club.
+</p>
+
+<hr>
+
+<center>
+<h1 style="color:brown; text-decoration:underline;">Major Events</h1>
+</center>
+
+<br>
+
+<table width="100%" cellpadding="20">
+
+<tr>
+
+<td width="50%" align="center">
+
+<img src="https://www.vishwaconclave.com/images/conclave1.png"
+width="420" height="280">
+
+<h2 style="color:blue;">Vishwa Conclave</h2>
+
+<p align="justify">
+
+<b>Where Learning Meets Innovation</b><br><br>
+
+VishwaConclave is a student-led event by Vishwakarma Institute of
+Technology, Pune, bringing together leaders from diplomacy,
+defense, technology, arts, and entrepreneurship.
+
+The event includes inspiring talks, interactive workshops,
+creative sessions, live band performances, high-tea networking,
+and exclusive event merchandise.
+
+Past editions have hosted distinguished personalities like
+<b>Retd. Vice Admiral Girish Luthra, Shri Nitin Gadkari,
+Priyanshu Painyuli, Medha Deshmukh Bhaskaran, Subodh Bhave,
+Lt. Gen. Vinod Bhatia</b> and many more.
+
+It is more than just a conference — it is a platform where
+students engage with experts, gain insights, and turn ideas
+into meaningful action.
+
+</p>
+
+</td>
+
+
+<td width="50%" align="center">
+
+<img src="https://www.vishwaconclave.com/images/forum1.webp"
+width="420" height="280">
+
+<h2 style="color:blue;">Vishwa Forum</h2>
+
+<p align="justify">
+
+<b>Empowering Minds Through Dialogue</b><br><br>
+
+VishwaForum is an interactive event under VishwaConclave where
+students engage directly with leaders from diplomacy, defense,
+technology, arts, and entrepreneurship.
+
+Participants get the opportunity to ask questions, learn from
+real-life experiences, and gain insights on leadership,
+innovation, creativity, and societal impact.
+
+Past speakers include <b>Kiran Khalap, Gashmeer Mahajani,
+Dr. Durgesh Tripathi, Bela Shende, Kirti Bihade</b> and many more.
+
+The event focuses on meaningful dialogue, mentorship, and
+reflection, helping students transform inspiration into
+purposeful action.
+
+</p>
+
+</td>
+
+</tr>
+
+</table>
+
+<hr>
+<div class="container">
+
+<h2>Upcoming Events</h2>
+
+<ul id="eventList">
+    <li>Web Development Workshop</li>
+    <li>AI Seminar</li>
+</ul>
+
+<input type="text" id="eventInput" placeholder="Enter Event Name">
+
+<button onclick="addEvent()">Add Event</button>
+
+</div>
+<hr>
+
+<center>
+<div class="gallery">
+
+<h2 style="color:brown;">Event Gallery</h2>
+
+<img src="https://syphershreya10.github.io/Club-Website/assets/images/vc2.jpg" width="300">
+
+<img src="https://syphershreya10.github.io/Club-Website/assets/images/vc1.jpg" width="300">
+
+<img src="https://syphershreya10.github.io/Club-Website/assets/images/vc3.jpg" width="300">
+
+</div>
+</center>
+
+<hr>
+
+<center>
+
+<h1 style="color:blue;">Special Upcoming Event</h1>
+
+<h2>Ritambhara – The Annual Fashion Show</h2>
+
+<h3>Vishwa Conclave 2026</h3>
+
+<h3>About VC'26</h3>
+
+</center>
+
+<p>
+VishwaConclave'26 is a full-immersion experience designed to engage
+your mind, build your skills, and expand your network. Beyond powerful
+insights from world-class speakers, the event focuses on active
+participation through high-impact workshops and networking sessions.
+
+Participants will engage with peers, industry leaders, and innovators
+from diverse fields. Throughout the two days, premium catering,
+interactive sessions, and exclusive VC’26 merchandise will make this
+event an unforgettable experience for all attendees.
+
+It is a meticulously orchestrated event that bridges inspiration
+with actionable growth and represents the spirit of innovation and
+creativity promoted by Vishwa Conclave.
+</p>
+
+<hr>
+
+<center>
+
+<h2>Want to be part of our events?</h2>
+
+<a href="membership.html" class="btn">Become a Member →</a>
+
+</center>
+
+<hr>
+
+<center>
+
+<p>© 2026 Vishwa Conclave | VIT Pune</p>
+
+</center>
+
+     <footer style="background-color: #e6f2ff;">
+
+        <center>
+
+            <h2 style="padding-top: 20px;">Connect With Vishwa Conclave</h2>
+            <p>Celebrating Culture • Innovation • Creativity at VIT Pune</p>
+
+        </center>
+
+        <br>
+
+        <table width="100%" cellpadding="20">
+
+            <tr>
+
+                <td width="33%" valign="top">             
+
+                    <h3>About the Club</h3>
+
+                    <p>
+                        Vishwa Conclave is one of the most vibrant student communities at VIT Pune.
+                        The club promotes creativity, cultural expression, leadership and innovation.
+                        Students participate in events, workshops, competitions and national festivals
+                        to showcase their talents and represent the institute.
+                    </p>
+
+                </td>
+
+                <td width="33%" valign="top">             
+
+                    <h3>Quick Links</h3>
+
+                    <p>
+                        <a href="index.html">Home</a><br><br>
+                        <a href="about.html">About</a><br><br>
+                        <a href="events.html">Events</a><br><br>
+                        <a href="gallery.html">Gallery</a><br><br>
+                        <a href="membership.html">Membership</a><br><br>
+                        <a href="contact.html">Contact</a>
+                    </p>
+
+                </td>
+
+                <td width="33%" valign="top">
+
+                    <h3>Contact Us</h3>
+
+                    <p>
+                    📍 Vishwakarma Institute of Technology<br>
+                    Upper Indira Nagar, Bibwewadi,<br>
+                    Pune, Maharashtra 411037
+                    </p>
+
+                    <p>
+                    📧 Email: vishwaconclave@vit.edu
+                    </p>
+
+                    <p>
+                    📞 Phone: +91 9876543210
+                    </p>
+
+                    <p>
+                    👩‍🏫 Faculty Coordinator: Dr. A. Kulkarni
+                    </p>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+        <hr>
+
+        <center>
+
+            <h3>Follow Us</h3>
+
+            <table cellpadding="15">
+
+                <tr>
+
+                    <td align="center">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="30">
+                        <br>Instagram
+                    </td>
+
+                    <td align="center">
+                        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" width="30">
+                        <br>LinkedIn
+                    </td>
+    
+                    <td align="center">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="30">
+                        <br>Facebook
+                    </td>
+
+                    <td align="center">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" width="30">
+                        <br>YouTube
+                    </td>
+
+                </tr>
+
+                </table>
+
+                <p>
+    Instagram: @vishwaconclave | LinkedIn: Vishwa Conclave VIT Pune
+    </p>
+
+        </center>
+
+        <hr>
+
+        <center>
+
+<p>
+© 2026 Vishwa Conclave | Vishwakarma Institute of Technology, Pune
+</p>
+
+
+        </center>
+
+    </footer>
+<script src="script.js"></script>
+</body>
+</html>

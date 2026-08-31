@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIT Club Feedback Form</title>
+
+<style>
+    body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    color:white;
+    overflow-x:hidden;
+}
+
+#bgvideo{
+    position:fixed;
+    right:0;
+    bottom:0;
+    min-width:100%;
+    min-height:100%;
+    z-index:-1;
+}
+
+.container{
+    background:rgba(0,0,0,0.7);
+    width:85%;
+    margin:auto;
+    padding:20px;
+    border-radius:10px;
+}
+
+h1,h2,h3{
+    color:#ffd700;
+}
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:5px;
+    background:#ffd700;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:orange;
+    transform:scale(1.05);
+    transition:0.5s;
+}
+
+.card{
+    border:1px solid white;
+    border-radius:10px;
+    padding:15px;
+    margin:15px;
+    background:rgba(255,255,255,0.1);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    transition:0.5s;
+}
+
+input,textarea,select{
+    width:90%;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    margin-top:10px;
+}
+
+ul li:hover{
+    color:#ffd700;
+    cursor:pointer;
+}
+
+
+
+
+
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+.container {
+    width: 60%;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+h2 {
+    text-align: center;
+    color: brown;
+    text-decoration: underline;
+}
+
+p {
+    text-align: center;
+    width: 80%;
+    margin: auto;
+}
+
+table {
+    width: 100%;
+}
+
+input, select, textarea {
+    width: 95%;
+    padding: 7px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+input[type="submit"], input[type="reset"] {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+input[type="submit"] {
+    background: #28a745;
+    color: white;
+}
+
+input[type="reset"] {
+    background: #dc3545;
+    color: white;
+}
+
+input[type="submit"]:hover {
+    background: #218838;
+}
+
+input[type="reset"]:hover {
+    background: #c82333;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Student Feedback Form</h2>
+
+<p>
+We appreciate your feedback about Vishwa Conclave events and activities.
+Your suggestions help us improve and organize better experiences.
+</p>
+
+<form id="feedbackForm">
+
+<table cellpadding="10">
+
+<tr>
+<td><b>Full Name:</b></td>
+<td><input type="text" id="name"></td>
+</tr>
+
+<tr>
+<td><b>PRN Number:</b></td>
+<td><input type="text" id="prn"></td>
+</tr>
+
+<tr>
+<td><b>Phone:</b></td>
+<td><input type="tel" id="phone"></td>
+</tr>
+
+<tr>
+<td><b>Email:</b></td>
+<td><input type="email" id="email"></td>
+</tr>
+
+<tr>
+<td><b>Gender:</b></td>
+<td>
+<input type="radio" name="gender"> Male
+<input type="radio" name="gender"> Female
+<input type="radio" name="gender"> Other
+</td>
+</tr>
+
+<tr>
+<td><b>Event:</b></td>
+<td>
+<select id="event">
+<option value="">Select Event</option>
+<option>VishwaConclave</option>
+<option>Music Night</option>
+<option>Workshop</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td><b>Participation:</b></td>
+<td>
+<input type="checkbox" name="role"> Performer
+<input type="checkbox" name="role"> Volunteer
+<input type="checkbox" name="role"> Audience
+</td>
+</tr>
+
+<tr>
+<td><b>Rating:</b></td>
+<td>
+<input type="radio" name="rating"> Excellent
+<input type="radio" name="rating"> Good
+<input type="radio" name="rating"> Average
+<input type="radio" name="rating"> Poor
+</td>
+</tr>
+
+<tr>
+<td><b>Feedback:</b></td>
+<td><textarea id="feedback"></textarea></td>
+</tr>
+
+<tr>
+<td></td>
+<td>
+<input type="submit" value="Submit">
+<input type="reset" value="Reset">
+</td>
+</tr>
+
+</table>
+
+</form>
+
+</div>
+
+<script>
+
+document.getElementById("feedbackForm").addEventListener("submit", function(e){
+
+    let name = document.getElementById("name").value.trim();
+    let prn = document.getElementById("prn").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let event = document.getElementById("event").value;
+    let feedback = document.getElementById("feedback").value.trim();
+
+    let gender = document.getElementsByName("gender");
+    let role = document.getElementsByName("role");
+    let rating = document.getElementsByName("rating");
+
+    let phonePattern = /^[0-9]{10}$/;
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    let error = "";
+
+    if(name === "") error += "• Enter name\n";
+    if(prn === "") error += "• Enter PRN\n";
+    if(!phonePattern.test(phone)) error += "• Invalid phone\n";
+    if(!emailPattern.test(email)) error += "• Invalid email\n";
+    if(event === "") error += "• Select event\n";
+    if(feedback.length < 5) error += "• Write proper feedback\n";
+
+    let g=false;
+    for(let i of gender) if(i.checked) g=true;
+    if(!g) error += "• Select gender\n";
+
+    let r=false;
+    for(let i of rating) if(i.checked) r=true;
+    if(!r) error += "• Select rating\n";
+
+    let ro=false;
+    for(let i of role) if(i.checked) ro=true;
+    if(!ro) error += "• Select participation\n";
+
+    if(error !== ""){
+        alert("Please fix:\n\n" + error);
+        e.preventDefault();
+        return;
+    }
+
+    if(!confirm("Submit feedback?")){
+        e.preventDefault();
+        return;
+    }
+
+    let data = {
+        name, prn, phone, email, event, feedback
+    };
+
+    localStorage.setItem("feedbackData", JSON.stringify(data));
+
+    alert("✅ Feedback Submitted & Stored Successfully!");
+
+});
+
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

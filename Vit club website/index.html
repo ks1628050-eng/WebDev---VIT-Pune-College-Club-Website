@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Vishwa Conclave | VIT Pune</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            transition:0.3s;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background-color:#f4f7fb;
+        }
+
+        .heading-card{
+            position:sticky;
+            top:0;
+            z-index:1000;
+            background:white;
+            box-shadow:0px 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header{
+            text-align:center;
+            padding:15px;
+        }
+
+        .header h1{
+            color:blue;
+            margin-bottom:10px;
+        }
+
+        .header h2{
+            color:#444;
+        }
+
+        .navbar{
+            background-color:#e6f2ff;
+            padding:18px;
+            text-align:center;
+        }
+
+        .navbar a{
+            text-decoration:none;
+            color:black;
+            margin:5px;
+            padding:10px 15px;
+            border-radius:5px;
+            font-weight:bold;
+        }
+
+        .navbar a:hover{
+            background-color:blue;
+            color:white;
+            transform:scale(1.05);
+        }
+
+        hr{
+            border:none;
+            height:3px;
+            width:85%;
+            margin:40px auto;
+            background:linear-gradient(to right, transparent, blue, transparent);
+        }
+
+        .logo-name{
+            width:90%;
+            margin:auto;
+            margin-top:30px;
+        }
+
+        .club-title{
+            background-color:blue;
+            color:white;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+            border-radius:12px;
+        }
+
+        .club-title span{
+            color:yellow;
+        }
+
+        .club-banner{
+            background-color:blue;
+            color:white;
+            padding:30px;
+            border-radius:12px;
+            margin-top:20px;
+        }
+
+        .club-banner h1{
+            color:bisque;
+            margin-bottom:10px;
+        }
+
+        .club-banner p{
+            color:beige;
+            font-size:18px;
+        }
+
+        .starting{
+            text-align:center;
+            padding:30px;
+        }
+
+        .starting p{
+            font-size:20px;
+            color:darkblue;
+            margin-bottom:20px;
+        }
+
+        .starting img{
+            width:80%;
+            height:420px;
+            border-radius:12px;
+            box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .flex-row{
+            display:flex;
+            gap:30px;
+            padding:20px;
+            align-items:flex-start;
+        }
+
+        .about-club{
+            flex:1;
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .about-club:hover{
+            transform:translateY(-8px);
+        }
+
+        .about-club h2{
+            color:blue;
+            margin-bottom:15px;
+        }
+
+        .about-club p{
+            line-height:1.8;
+            margin-bottom:15px;
+        }
+
+        .stats-card{
+            background:white;
+            padding:20px;
+            border-radius:12px;
+            box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .stats-card h2{
+            color:blue;
+            margin-bottom:20px;
+        }
+
+        .stats-card table{
+            border-collapse:collapse;
+        }
+
+        .stats-card th{
+            background:#e6f2ff;
+            padding:20px;
+        }
+
+        .stats-card td{
+            padding:20px;
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        .vision{
+            width:85%;
+            margin:auto;
+            background:white;
+            padding:40px;
+            border-radius:15px;
+            box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .vision h2{
+            color:blue;
+            margin-bottom:20px;
+        }
+
+        .vision p{
+            width:70%;
+            margin:auto;
+            line-height:1.8;
+            font-size:18px;
+        }
+
+        .vision ul{
+            width:60%;
+            margin:auto;
+            margin-top:20px;
+            line-height:2;
+        }
+
+        .highlight-box{
+            background:cyan;
+            width:80%;
+            margin:auto;
+            padding:25px;
+            border-radius:12px;
+            color:darkblue;
+        }
+
+        .highlight-box p{
+            width:70%;
+            margin:auto;
+            line-height:1.8;
+        }
+
+        .photo-card{
+            background:white;
+            padding:20px;
+            border-radius:12px;
+            box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .photo-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .photo-card img{
+            border-radius:10px;
+        }
+
+        .photo-card img:hover{
+            transform:scale(1.05);
+        }
+
+        .photo-card h3{
+            color:blue;
+            margin-top:15px;
+        }
+
+        .leader-card{
+            background:white;
+            padding:20px;
+            border-radius:12px;
+            box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .leader-card:hover{
+            transform:scale(1.05);
+        }
+
+        .why-join-card{
+            background:lavender;
+            padding:25px;
+            border-radius:20px;
+            width:220px;
+        }
+
+        .why-join-card:hover{
+            transform:translateY(-8px);
+            background:#ddd0ff;
+        }
+
+        footer{
+            background:#e6f2ff;
+            padding-top:30px;
+        }
+
+        footer h2{
+            color:blue;
+        }
+
+        footer p{
+            line-height:1.8;
+        }
+
+        footer a{
+            text-decoration:none;
+            color:black;
+        }
+
+        footer a:hover{
+            color:blue;
+        }
+
+        .social-icon img:hover{
+            transform:scale(1.2);
+        }
+
+        @media screen and (max-width:900px){
+
+            .flex-row{
+                flex-direction:column;
+            }
+
+            .starting img{
+                width:95%;
+                height:auto;
+            }
+
+            .vision p{
+                width:90%;
+            }
+
+            .vision ul{
+                width:90%;
+            }
+
+            .club-title{
+                flex-direction:column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="heading-card">
+
+        <div class="header">
+            <h1>VIT Pune Clubs</h1>
+            <h2>Vishwa Conclave</h2>
+        </div>
+
+        <div class="navbar">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="mission_vision.html">Vision & Mission</a>
+            <a href="members.html">Members & Core Team</a>
+            <a href="events.html">Events</a>
+            <a href="activities.html">Activities</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="achievements.html">Achievements</a>
+            <a href="membership_information.html">Membership</a>
+            <a href="contact_us.html">Contact Us</a>
+            <a href="apply.html">Apply</a>
+        </div>
+
+    </div>
+
+    <div class="logo-name">
+
+        <div class="club-title">
+
+            <img src="https://www.vishwaconclave.com/images/vc-logo-trans.png"
+            width="100"
+            height="100"
+            style="border-radius:50%; margin-right:20px;">
+
+            <h1>
+                <span>Vishwa</span> Conclave
+            </h1>
+
+        </div>
+
+        <div class="club-banner">
+            <h1>Cultural Excellence & Creative Expression</h1>
+            <p>
+                Celebrating Culture, Inspiring Innovation.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="starting">
+
+        <p>
+            Welcome to the official cultural club of VIT Pune where students
+            explore creativity through music, dance, drama, art and cultural events.
+        </p>
+
+        <img src="banner image.png">
+
+    </div>
+
+    <div class="flex-row">
+
+        <div class="about-club">
+
+            <h2>About the Club</h2>
+
+            <p>
+                Vishwa Conclave is one of the most vibrant cultural communities at VIT Pune.
+                It provides a platform for students to showcase their artistic talents,
+                develop leadership skills and participate in national-level competitions.
+            </p>
+
+            <p>
+                The club encourages creativity and cultural appreciation while helping
+                students build confidence, teamwork and stage presence.
+            </p>
+
+            <p>
+                Students from different departments join together to create unforgettable
+                performances and experiences.
+            </p>
+
+        </div>
+
+        <div class="stats-card">
+
+            <h2>Vishwa Conclave at a Glance</h2>
+
+            <table cellpadding="20">
+
+                <tr>
+                    <th>Members</th>
+                    <th>Events</th>
+                    <th>Awards</th>
+                    <th>Workshops</th>
+                </tr>
+
+                <tr align="center">
+                    <td>500+</td>
+                    <td>20+</td>
+                    <td>10+</td>
+                    <td>15+</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="vision">
+
+        <center>
+            <h2>Our Vision</h2>
+
+            <p>
+                The vision of Vishwa Conclave is to create a vibrant cultural platform
+                where students can showcase their creativity, celebrate diversity,
+                and develop leadership through artistic and cultural activities.
+            </p>
+        </center>
+
+        <ul>
+
+            <li>Promote cultural diversity and artistic expression</li>
+            <li>Encourage students to explore creative talents</li>
+            <li>Organize cultural festivals and competitions</li>
+            <li>Represent VIT Pune in national cultural events</li>
+            <li>Build a strong community of creative minds</li>
+
+        </ul>
+
+    </div>
+
+    <hr>
+
+    <center>
+
+        <h1 style="color:brown;">
+            Club Highlights
+        </h1>
+
+        <div class="highlight-box">
+
+            <p>
+                Explore memorable moments from Vishwa Conclave events,
+                workshops, cultural festivals and student activities that bring
+                creativity and innovation to life at VIT Pune.
+            </p>
+
+        </div>
+
+    </center>
+
+    <br>
+
+    <center>
+
+        <table cellpadding="20">
+
+            <tr>
+
+                <td class="photo-card">
+
+                    <img src="https://images.unsplash.com/photo-1515169067865-5387ec356754"
+                    width="300"
+                    height="200">
+
+                    <h3>Live Music Performances</h3>
+
+                    <p>
+                        Talented singers and bands performing on stage.
+                    </p>
+
+                </td>
+
+                <td class="photo-card">
+
+                    <img src="https://images.unsplash.com/photo-1503095396549-807759245b35"
+                    width="300"
+                    height="200">
+
+                    <h3>Theatre & Drama</h3>
+
+                    <p>
+                        Creative drama performances by students.
+                    </p>
+
+                </td>
+
+                <td class="photo-card">
+
+                    <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad"
+                    width="300"
+                    height="200">
+
+                    <h3>Dance Performances</h3>
+
+                    <p>
+                        Energetic classical and modern dance shows.
+                    </p>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </center>
+
+    <hr>
+
+    <center>
+
+        <h2 style="color:blue;">
+            Impact in Numbers
+        </h2>
+
+        <table cellpadding="20">
+
+            <tr>
+                <th>Members</th>
+                <th>Events</th>
+                <th>Awards</th>
+                <th>Workshops</th>
+            </tr>
+
+            <tr align="center">
+                <td>500+</td>
+                <td>20+ Every Year</td>
+                <td>10+ Awards</td>
+                <td>15+ Workshops</td>
+            </tr>
+
+        </table>
+
+    </center>
+
+    <hr>
+
+    <center>
+
+        <h2>A Glimpse of Our Event</h2>
+
+        <iframe width="560"
+        height="315"
+        src="https://www.youtube.com/embed/0lfgzFKu6Ek">
+        </iframe>
+
+    </center>
+
+    <hr>
+
+    <center>
+
+        <h2 style="color:blue;">
+            Leadership Team
+        </h2>
+
+        <table cellpadding="25">
+
+            <tr>
+
+                <td class="leader-card" align="center">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/9131/9131529.png"
+                    width="80">
+
+                    <h3>Rahul Sharma</h3>
+
+                    <p>Club President</p>
+
+                </td>
+
+                <td class="leader-card" align="center">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/9131/9131529.png"
+                    width="80">
+
+                    <h3>Ananya Deshmukh</h3>
+
+                    <p>Vice President</p>
+
+                </td>
+
+                <td class="leader-card" align="center">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/9131/9131529.png"
+                    width="80">
+
+                    <h3>Aditya Kulkarni</h3>
+
+                    <p>Event Coordinator</p>
+
+                </td>
+
+                <td class="leader-card" align="center">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/9131/9131529.png"
+                    width="80">
+
+                    <h3>Sneha Patil</h3>
+
+                    <p>Creative Head</p>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </center>
+
+    <hr>
+
+    <center>
+
+        <h2>
+            Why Join Vishwa Conclave?
+        </h2>
+
+        <table cellpadding="20">
+
+            <tr>
+
+                <td class="why-join-card">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/3159/3159066.png"
+                    width="80">
+
+                    <p>
+                        <b>Showcase Talent</b>
+                        <br>
+                        Dance, music, theatre and art
+                    </p>
+
+                </td>
+
+                <td class="why-join-card">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/3062/3062634.png"
+                    width="80">
+
+                    <p>
+                        <b>Leadership Skills</b>
+                        <br>
+                        Organize cultural events
+                    </p>
+
+                </td>
+
+                <td class="why-join-card">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png"
+                    width="80">
+
+                    <p>
+                        <b>Networking</b>
+                        <br>
+                        Meet creative students
+                    </p>
+
+                </td>
+
+                <td class="why-join-card">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png"
+                    width="80">
+
+                    <p>
+                        <b>Competitions</b>
+                        <br>
+                        Represent VIT Pune
+                    </p>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </center>
+
+    <hr>
+
+    <footer>
+
+        <center>
+
+            <h2>
+                Connect With Vishwa Conclave
+            </h2>
+
+            <p>
+                Celebrating Culture • Innovation • Creativity at VIT Pune
+            </p>
+
+        </center>
+
+        <br>
+
+        <table width="100%" cellpadding="20">
+
+            <tr>
+
+                <td width="33%" valign="top">
+
+                    <h3>About the Club</h3>
+
+                    <p>
+                        Vishwa Conclave is one of the most vibrant student communities at VIT Pune.
+                        The club promotes creativity, cultural expression, leadership and innovation.
+                    </p>
+
+                </td>
+
+                <td width="33%" valign="top">
+
+                    <h3>Quick Links</h3>
+
+                    <p>
+                        <a href="index.html">Home</a><br><br>
+                        <a href="about.html">About</a><br><br>
+                        <a href="events.html">Events</a><br><br>
+                        <a href="gallery.html">Gallery</a><br><br>
+                        <a href="membership.html">Membership</a><br><br>
+                        <a href="contact.html">Contact</a>
+                    </p>
+
+                </td>
+
+                <td width="33%" valign="top">
+
+                    <h3>Contact Us</h3>
+
+                    <p>
+                        Vishwakarma Institute of Technology
+                        <br>
+                        Bibwewadi, Pune
+                    </p>
+
+                    <p>
+                        Email: vishwaconclave@vit.edu
+                    </p>
+
+                    <p>
+                        Phone: +91 9876543210
+                    </p>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+        <hr>
+
+        <center>
+
+            <h3>Follow Us</h3>
+
+            <table cellpadding="15">
+
+                <tr>
+
+                    <td class="social-icon" align="center">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="30">
+                        <br>
+                        Instagram
+                    </td>
+
+                    <td class="social-icon" align="center">
+                        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" width="30">
+                        <br>
+                        LinkedIn
+                    </td>
+
+                    <td class="social-icon" align="center">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="30">
+                        <br>
+                        Facebook
+                    </td>
+
+                    <td class="social-icon" align="center">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" width="30">
+                        <br>
+                        YouTube
+                    </td>
+
+                </tr>
+
+            </table>
+
+            <p>
+                Instagram: @vishwaconclave |
+                LinkedIn: Vishwa Conclave VIT Pune
+            </p>
+
+        </center>
+
+        <hr>
+
+        <center>
+
+            <p>
+                © 2026 Vishwa Conclave | Vishwakarma Institute of Technology Pune
+            </p>
+
+        </center>
+
+    </footer>
+
+    <script>
+
+        alert("Welcome to Vishwa Conclave Website");
+
+    </script>
+
+</body>
+
+</html>

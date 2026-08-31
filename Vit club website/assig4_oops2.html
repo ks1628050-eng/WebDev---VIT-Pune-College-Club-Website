@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Club Member System</title>
+</head>
+<body>
+
+<h2>Club Member Management</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+<select id="type">
+  <option value="regular">Regular</option>
+  <option value="premium">Premium</option>
+</select>
+
+<button onclick="addMember()">Add Member</button>
+
+<ul id="memberList"></ul>
+
+<script>
+// 🔒 Base Class (Encapsulation + Abstraction)
+class Member {
+    #id; // private property
+
+    constructor(name) {
+        this.name = name;
+        this.#id = Date.now();
+    }
+
+    getId() {
+        return this.#id;
+    }
+
+    // Polymorphism (will be overridden)
+    getFee() {
+        return 0;
+    }
+
+    getDetails() {
+        return `${this.name}`;
+    }
+}
+
+// 🔁 Inheritance (Regular Member)
+class RegularMember extends Member {
+    getFee() {
+        return 500;
+    }
+
+    getDetails() {
+        return `${this.name} (Regular - ₹${this.getFee()})`;
+    }
+}
+
+// 🔁 Inheritance (Premium Member)
+class PremiumMember extends Member {
+    getFee() {
+        return 1000;
+    }
+
+    getDetails() {
+        return `${this.name} (Premium - ₹${this.getFee()})`;
+    }
+}
+
+// 📦 Manager Class
+class ClubManager {
+    constructor() {
+        this.members = JSON.parse(localStorage.getItem("members")) || [];
+    }
+
+    add(member) {
+        this.members.push(member);
+        this.save();
+    }
+
+    delete(index) {
+        this.members.splice(index, 1);
+        this.save();
+    }
+
+    save() {
+        localStorage.setItem("members", JSON.stringify(this.members));
+    }
+
+    getAll() {
+        return this.members;
+    }
+}
+
+let manager = new ClubManager();
+
+// ➕ Add Member
+function addMember() {
+    let name = document.getElementById("name").value;
+    let type = document.getElementById("type").value;
+
+    if (name === "") {
+        alert("Enter name!");
+        return;
+    }
+
+    let member;
+
+    if (type === "regular") {
+        member = new RegularMember(name);
+    } else {
+        member = new PremiumMember(name);
+    }
+
+    manager.add(member);
+    displayMembers();
+}
+
+// 📋 Display Members
+function displayMembers() {
+    let list = document.getElementById("memberList");
+    list.innerHTML = "";
+
+    manager.getAll().forEach((m, index) => {
+        let li = document.createElement("li");
+
+        // Because data from localStorage loses class methods,
+        // we recreate object behavior manually:
+        let details = `${m.name} (${m.type || "Saved"} )`;
+
+        li.innerHTML = `
+            ${m.name}
+            <button onclick="deleteMember(${index})">Delete</button>
+        `;
+
+        list.appendChild(li);
+    });
+}
+
+// ❌ Delete Member
+function deleteMember(index) {
+    manager.delete(index);
+    displayMembers();
+}
+
+// Load on start
+displayMembers();
+
+</script>
+
+</body>
+</html>
